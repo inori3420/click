@@ -2,8 +2,6 @@
   "id": "button",
   "label": "Button",
   "repeatable": true,
-  "status": true,
-  "format": "custom",
   "json": {
     "Main": {
       "uid": {
@@ -155,5 +153,7 @@
         }
       }
     }
-  }
+  },
+  "status": true,
+  "format": "custom"
 }

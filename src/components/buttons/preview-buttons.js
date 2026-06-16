@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 function useButtonLabel(label) {
   return label || "Preview button";
 }
 
-export function MagneticFillButton({ label }) {
+export function MagneticFillButton({ label, isActive = false }) {
   const buttonRef = useRef(null);
   const fillRef = useRef(null);
   const text = useRef(null);
@@ -49,6 +49,29 @@ export function MagneticFillButton({ label }) {
     gsap.to(text.current, { color: "#141414", duration: 0.2 });
   }
 
+  useEffect(() => {
+    const button = buttonRef.current;
+    const fill = fillRef.current;
+    const textNode = text.current;
+    if (!button || !fill || !textNode) return;
+
+    if (isActive) {
+      const rect = button.getBoundingClientRect();
+      gsap.to(fill, {
+        x: rect.width / 2,
+        y: rect.height / 2,
+        scale: 1,
+        duration: 0.38,
+        ease: "power3.out",
+      });
+      gsap.to(textNode, { color: "#f7f3ea", duration: 0.2 });
+    } else {
+      gsap.to(button, { x: 0, y: 0, duration: 0.35, ease: "power3.out" });
+      gsap.to(fill, { scale: 0, duration: 0.28, ease: "power2.in" });
+      gsap.to(textNode, { color: "#141414", duration: 0.2 });
+    }
+  }, [isActive]);
+
   return (
     <button
       ref={buttonRef}
@@ -67,7 +90,7 @@ export function MagneticFillButton({ label }) {
   );
 }
 
-export function InkPressButton({ label }) {
+export function InkPressButton({ label, isActive = false }) {
   const ref = useRef(null);
   const buttonLabel = useButtonLabel(label || "Copy component");
 
@@ -78,6 +101,16 @@ export function InkPressButton({ label }) {
       { scale: 1, duration: 0.45, ease: "elastic.out(1, 0.5)" },
     );
   }
+
+  useEffect(() => {
+    if (!isActive || !ref.current) return;
+
+    gsap.fromTo(
+      ref.current,
+      { y: 3, scale: 0.97 },
+      { y: 0, scale: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" },
+    );
+  }, [isActive]);
 
   return (
     <button
@@ -90,7 +123,7 @@ export function InkPressButton({ label }) {
   );
 }
 
-export function SplitSlideButton({ label }) {
+export function SplitSlideButton({ label, isActive = false }) {
   const left = useRef(null);
   const right = useRef(null);
   const text = useRef(null);
@@ -119,6 +152,14 @@ export function SplitSlideButton({ label }) {
     gsap.to(text.current, { color: "#f7f3ea", duration: 0.25 });
   }
 
+  useEffect(() => {
+    if (isActive) {
+      enter();
+    } else {
+      leave();
+    }
+  }, [isActive]);
+
   return (
     <button
       onMouseEnter={enter}
@@ -134,7 +175,7 @@ export function SplitSlideButton({ label }) {
   );
 }
 
-export function UnknownButtonPreview({ label }) {
+export function UnknownButtonPreview({ label, isActive = false }) {
   const [active, setActive] = useState(false);
 
   return (
@@ -143,7 +184,7 @@ export function UnknownButtonPreview({ label }) {
       onMouseLeave={() => setActive(false)}
       className="rounded-full border border-dashed border-coal/40 px-6 py-3 text-sm font-medium text-coal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent"
     >
-      {active ? "Preview not mapped" : label || "Unmapped button"}
+      {active || isActive ? "Preview not mapped" : label || "Unmapped button"}
     </button>
   );
 }
@@ -154,8 +195,8 @@ export const previewComponents = {
   "split-slide": SplitSlideButton,
 };
 
-export function ButtonPreview({ componentKey, label }) {
+export function ButtonPreview({ componentKey, label, isActive = false }) {
   const Preview = previewComponents[componentKey] || UnknownButtonPreview;
 
-  return <Preview label={label} />;
+  return <Preview label={label} isActive={isActive} />;
 }

@@ -58,11 +58,18 @@ export default async function Home() {
               Hover the preview, open the docs, copy the component.
             </p>
           </div>
-          <div>
-            {buttons.map((button) => (
-              <ButtonCard key={button.id} button={button} />
-            ))}
-          </div>
+          {buttons.length > 0 ? (
+            <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {buttons.map((button) => (
+                <ButtonCard key={button.id} button={button} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-lg border border-line bg-surface p-8 text-muted">
+              No published button documents found in Prismic yet. Create and
+              publish a document using the Button custom type.
+            </div>
+          )}
         </section>
       </AnimatedShell>
     </main>

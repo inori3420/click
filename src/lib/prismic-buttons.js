@@ -31,7 +31,7 @@ export async function getButtons() {
       ],
     });
 
-    return buttons.length ? buttons : seedButtons;
+    return buttons;
   } catch (error) {
     console.warn("Using seed buttons because Prismic could not be reached.", error);
     return seedButtons;

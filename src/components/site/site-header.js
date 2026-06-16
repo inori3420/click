@@ -8,17 +8,9 @@ export function SiteHeader() {
           click
         </Link>
         <nav className="flex items-center gap-5 text-sm font-medium text-muted">
-          <Link className="transition-colors hover:text-coal" href="/">
-            Buttons
+          <Link className="transition-colors hover:text-coal" href="/about">
+            About
           </Link>
-          <a
-            className="transition-colors hover:text-coal"
-            href="https://prismic.io/dashboard"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Prismic
-          </a>
         </nav>
       </div>
     </header>

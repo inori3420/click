@@ -7,9 +7,7 @@ export const repositoryName =
   process.env.PRISMIC_REPOSITORY_NAME ||
   prismicConfig.repositoryName;
 
-export const isPrismicConfigured =
-  Boolean(process.env.NEXT_PUBLIC_PRISMIC_REPOSITORY_NAME) ||
-  Boolean(process.env.PRISMIC_REPOSITORY_NAME);
+export const isPrismicConfigured = Boolean(repositoryName);
 
 export function createClient(config = {}) {
   const client = baseCreateClient(repositoryName, {
