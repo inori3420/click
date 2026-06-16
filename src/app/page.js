@@ -1,65 +1,70 @@
-import Image from "next/image";
+import { AnimatedShell } from "@/components/site/animated-shell";
+import { ButtonCard } from "@/components/site/button-card";
+import { getButtons } from "@/lib/prismic-buttons";
 
-export default function Home() {
+export default async function Home() {
+  const buttons = await getButtons();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main>
+      <AnimatedShell>
+        <section className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl content-between px-5 py-12 sm:px-8 lg:py-16">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(320px,0.55fr)] lg:items-end">
+            <div>
+              <p
+                className="mb-5 text-sm font-medium uppercase tracking-[0.22em] text-muted"
+                data-enter
+              >
+                React / Tailwind / GSAP
+              </p>
+              <h1
+                className="max-w-4xl text-[clamp(4rem,16vw,13rem)] font-semibold leading-[0.82] tracking-normal text-coal"
+                data-enter
+              >
+                click
+              </h1>
+            </div>
+            <div className="max-w-md lg:pb-5" data-enter>
+              <p className="text-xl leading-8 text-coal">
+                Button interactions for designers and frontend engineers who
+                want the component, the motion, and the docs in one place.
+              </p>
+              <p className="mt-5 text-sm leading-6 text-muted">
+                Published from Prismic. Rendered with trusted local React
+                previews.
+              </p>
+            </div>
+          </div>
+          <div
+            className="mt-16 flex items-center justify-between border-t border-line pt-5 text-sm text-muted"
+            data-enter
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <span>{buttons.length} button studies</span>
+            <span>Static MVP</span>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
+          <div className="mb-7 flex items-end justify-between gap-5">
+            <div>
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted">
+                Gallery
+              </p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-coal">
+                Curated buttons
+              </h2>
+            </div>
+            <p className="hidden max-w-sm text-right text-sm leading-6 text-muted sm:block">
+              Hover the preview, open the docs, copy the component.
+            </p>
+          </div>
+          <div>
+            {buttons.map((button) => (
+              <ButtonCard key={button.id} button={button} />
+            ))}
+          </div>
+        </section>
+      </AnimatedShell>
+    </main>
   );
 }

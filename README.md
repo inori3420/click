@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# click
 
-## Getting Started
+`click` is a static-first button gallery for designers and frontend engineers.
+Button docs live in Prismic, while live previews render trusted local React
+components mapped by `preview_component_key`.
 
-First, run the development server:
+## Stack
+
+- Next.js App Router
+- JavaScript
+- Tailwind CSS
+- GSAP
+- Prismic
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+The app includes seed buttons so the gallery works before Prismic has published
+content.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Prismic Setup
 
-## Learn More
+The local Button content model has been created in `customtypes/button`.
+To connect it to a Prismic repository:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx prismic login --no-browser
+npx prismic init --no-browser
+npx prismic push
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If your repository domain is not `click`, set the repository name locally:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_PRISMIC_REPOSITORY_NAME=your-repo-domain
+```
 
-## Deploy on Vercel
+Published Prismic content is public for the MVP. No access token is required.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Button Publishing Workflow
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Add or update a local preview component in `src/components/buttons/preview-buttons.js`.
+2. Add its key to `previewComponents`.
+3. Create a Button document in Prismic.
+4. Set `preview_component_key` to the local key, such as `magnetic-fill`.
+5. Publish the document.
+
+Unknown keys render a fallback preview while keeping the docs visible.
+
+## Verification
+
+```bash
+npm run lint
+npm run build
+```
