@@ -1,14 +1,16 @@
 @import "tailwindcss";
+@import "remixicon/fonts/remixicon.css";
 
 :root {
-  --background: #f7f3ea;
-  --foreground: #141414;
-  --paper: #f7f3ea;
-  --surface: #fffcf5;
-  --coal: #141414;
-  --muted: #746f65;
-  --line: #d9d0c1;
-  --accent: #d9482e;
+  --background: #f5f5f4;
+  --foreground: #1c1917;
+  --paper: #f5f5f4;
+  --surface: #fafafa;
+  --surface-muted: #d6d3d1;
+  --coal: #1c1917;
+  --muted: #78716c;
+  --line: #e7e5e4;
+  --accent: #bef264;
 }
 
 @theme inline {
@@ -16,12 +18,14 @@
   --color-foreground: var(--foreground);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-coal: var(--coal);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-sans: var(--font-saans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-saans-mono), "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
 }
 
 body {

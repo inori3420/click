@@ -82,7 +82,13 @@ export default async function ButtonDetailPage({ params }) {
 
         <aside className="sticky top-24 rounded-lg border border-line bg-surface p-6">
           <div className="flex min-h-64 items-center justify-center rounded-md border border-line bg-paper p-8">
-            <ButtonPreview componentKey={componentKey} label={title} />
+            <ButtonPreview
+              componentKey={componentKey}
+              componentCode={componentCode}
+              gsapCode={gsapCode}
+              usageCode={usageCode}
+              label={title}
+            />
           </div>
           <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
             <div>

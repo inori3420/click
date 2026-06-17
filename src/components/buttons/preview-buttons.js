@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 
 function useButtonLabel(label) {
@@ -189,13 +189,217 @@ export function UnknownButtonPreview({ label, isActive = false }) {
   );
 }
 
+function extractUploadedClassName(componentCode) {
+  const buttonMatch = componentCode.match(
+    /<button[\s\S]*?className=(?:"([^"]+)"|'([^']+)'|`([^`]+)`)/,
+  );
+  const className = buttonMatch?.[1] || buttonMatch?.[2] || buttonMatch?.[3];
+
+  if (!className) return "";
+
+  return className
+    .replace(/\s+/g, " ")
+    .replace(/\$\{[^}]*\}/g, "")
+    .trim()
+    .slice(0, 1200);
+}
+
+function extractUploadedLabel(componentCode, usageCode, fallback) {
+  const usageChildren = usageCode.match(/>\s*([^<>{}][^<>{}]*)\s*</)?.[1];
+  const defaultChildren = componentCode.match(
+    /children\s*=\s*(?:"([^"]+)"|'([^']+)'|`([^`]+)`)/,
+  );
+  const defaultLabel =
+    defaultChildren?.[1] || defaultChildren?.[2] || defaultChildren?.[3];
+
+  return usageChildren?.trim() || defaultLabel?.trim() || fallback;
+}
+
+function parseMotionValue(value) {
+  const trimmedValue = value.trim();
+  const quotedValue = trimmedValue.match(/^["'`]([^"'`]*)["'`]$/)?.[1];
+
+  if (quotedValue) return quotedValue.slice(0, 160);
+  if (/^-?\d+(\.\d+)?$/.test(trimmedValue)) return Number(trimmedValue);
+
+  return null;
+}
+
+function parseMotionProps(block) {
+  const props = {};
+  const allowedProps = new Set([
+    "backgroundColor",
+    "boxShadow",
+    "color",
+    "duration",
+    "ease",
+    "opacity",
+    "rotate",
+    "rotation",
+    "scale",
+    "x",
+    "xPercent",
+    "y",
+    "yPercent",
+  ]);
+  const propPattern =
+    /\b([A-Za-z][A-Za-z0-9_]*)\s*:\s*("[^"]*"|'[^']*'|`[^`]*`|-?\d+(?:\.\d+)?)/g;
+  let match;
+
+  while ((match = propPattern.exec(block))) {
+    const propName = match[1];
+    const propValue = parseMotionValue(match[2]);
+
+    if (allowedProps.has(propName) && propValue !== null) {
+      props[propName] = propValue;
+    }
+  }
+
+  return props;
+}
+
+function extractGsapBlocks(source) {
+  const blocks = [];
+  const blockPattern = /gsap\.(?:to|fromTo)\([\s\S]*?\{([\s\S]*?)\}\s*\)/g;
+  let match;
+
+  while ((match = blockPattern.exec(source))) {
+    blocks.push(parseMotionProps(match[1]));
+  }
+
+  return blocks.filter((block) => Object.keys(block).length > 0);
+}
+
+function isResetMotion(block) {
+  return (
+    block.scale === 1 ||
+    block.x === 0 ||
+    block.y === 0 ||
+    block.opacity === 1 ||
+    block.xPercent === 0 ||
+    block.yPercent === 0
+  );
+}
+
+function extractUploadedMotion(componentCode, gsapCode) {
+  const blocks = extractGsapBlocks(`${componentCode}\n${gsapCode}`);
+  const restBlock = blocks.find(isResetMotion);
+  const activeBlock = blocks.find((block) => !isResetMotion(block));
+
+  return {
+    active: {
+      scale: 1.04,
+      y: -2,
+      duration: 0.28,
+      ease: "power3.out",
+      ...activeBlock,
+    },
+    rest: {
+      scale: 1,
+      x: 0,
+      y: 0,
+      opacity: 1,
+      duration: 0.35,
+      ease: "power3.out",
+      ...restBlock,
+    },
+  };
+}
+
+export function UploadedButtonPreview({
+  componentCode = "",
+  gsapCode = "",
+  usageCode = "",
+  label,
+  isActive = false,
+}) {
+  const buttonRef = useRef(null);
+  const [active, setActive] = useState(false);
+  const uploadedClassName = extractUploadedClassName(componentCode);
+  const buttonLabel = extractUploadedLabel(componentCode, usageCode, label);
+  const motion = useMemo(
+    () => extractUploadedMotion(componentCode, gsapCode),
+    [componentCode, gsapCode],
+  );
+  const className =
+    uploadedClassName ||
+    "rounded-full bg-accent px-6 py-3 text-sm font-semibold text-coal";
+
+  function playActive() {
+    if (!buttonRef.current) return;
+
+    setActive(true);
+    gsap.to(buttonRef.current, motion.active);
+  }
+
+  function playRest() {
+    if (!buttonRef.current) return;
+
+    setActive(false);
+    gsap.to(buttonRef.current, motion.rest);
+  }
+
+  function playPress() {
+    if (!buttonRef.current) return;
+
+    gsap.fromTo(
+      buttonRef.current,
+      { scale: typeof motion.active.scale === "number" ? motion.active.scale - 0.06 : 0.97 },
+      {
+        scale: motion.active.scale || 1,
+        duration: 0.45,
+        ease: "elastic.out(1, 0.5)",
+      },
+    );
+  }
+
+  useEffect(() => {
+    if (!buttonRef.current) return;
+
+    gsap.to(buttonRef.current, isActive ? motion.active : motion.rest);
+  }, [isActive, motion]);
+
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      onMouseDown={playPress}
+      onMouseEnter={playActive}
+      onMouseLeave={playRest}
+      className={className}
+      data-preview-active={active || isActive ? "true" : undefined}
+    >
+      {buttonLabel}
+    </button>
+  );
+}
+
 export const previewComponents = {
   "magnetic-fill": MagneticFillButton,
   "ink-press": InkPressButton,
   "split-slide": SplitSlideButton,
 };
 
-export function ButtonPreview({ componentKey, label, isActive = false }) {
+export function ButtonPreview({
+  componentKey,
+  componentCode,
+  gsapCode,
+  usageCode,
+  label,
+  isActive = false,
+}) {
+  if (componentCode?.trim()) {
+    return (
+      <UploadedButtonPreview
+        componentCode={componentCode}
+        gsapCode={gsapCode}
+        usageCode={usageCode}
+        label={label}
+        isActive={isActive}
+      />
+    );
+  }
+
   const Preview = previewComponents[componentKey] || UnknownButtonPreview;
 
   return <Preview label={label} isActive={isActive} />;
