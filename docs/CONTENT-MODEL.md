@@ -2,14 +2,14 @@
 
 ## Collections
 
-| Collection | Purpose | Public read |
-| --- | --- | --- |
-| `resources` | One vault item: a button, a text animation, a transition | Published only |
-| `categories` | Top-level vault navigation | Yes |
-| `tags` | Facets shown under a resource (GSAP, Hover, Magnetic…) | Yes |
-| `media` | Uploads: thumbnails, preview loops | Yes |
-| `members` | Public subscribers | Own record only |
-| `users` | Staff | Staff only |
+| Collection   | Purpose                                                  | Public read     |
+| ------------ | -------------------------------------------------------- | --------------- |
+| `resources`  | One vault item: a button, a text animation, a transition | Published only  |
+| `categories` | Top-level vault navigation                               | Yes             |
+| `tags`       | Facets shown under a resource (GSAP, Hover, Magnetic…)   | Yes             |
+| `media`      | Uploads: thumbnails, preview loops                       | Yes             |
+| `members`    | Public subscribers                                       | Own record only |
+| `users`      | Staff                                                    | Staff only      |
 
 Nothing is named "button". Buttons are a row in `categories`; adding Text
 Animations later is content work, not a migration.

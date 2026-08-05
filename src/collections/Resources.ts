@@ -213,7 +213,10 @@ export const Resources: CollectionConfig = {
                 {
                   name: 'js',
                   type: 'code',
-                  admin: { language: 'javascript', description: 'Goes in the before-</body> slot.' },
+                  admin: {
+                    language: 'javascript',
+                    description: 'Goes in the before-</body> slot.',
+                  },
                 },
                 {
                   name: 'scripts',

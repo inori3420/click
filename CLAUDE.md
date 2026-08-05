@@ -11,14 +11,14 @@ animations follow — **nothing in the codebase should be button-specific.**
 
 ## Stack
 
-| Concern | Choice | Notes |
-| --- | --- | --- |
-| Framework | Next.js 16, App Router | Turbopack by default. Read `node_modules/next/dist/docs/` before using an API. |
-| Language | TypeScript, strict | |
-| Styling | SCSS Modules | No Tailwind. See `docs/CONVENTIONS.md`. |
-| Animation | GSAP 3.15 | All plugins free. Registered once in `src/lib/gsap.ts`. |
-| Smooth scroll | Lenis | Driven by `gsap.ticker`, not its own RAF loop. |
-| CMS + auth | Payload 3 | Runs in-process at `/admin`. Postgres. |
+| Concern       | Choice                 | Notes                                                                          |
+| ------------- | ---------------------- | ------------------------------------------------------------------------------ |
+| Framework     | Next.js 16, App Router | Turbopack by default. Read `node_modules/next/dist/docs/` before using an API. |
+| Language      | TypeScript, strict     |                                                                                |
+| Styling       | SCSS Modules           | No Tailwind. See `docs/CONVENTIONS.md`.                                        |
+| Animation     | GSAP 3.15              | All plugins free. Registered once in `src/lib/gsap.ts`.                        |
+| Smooth scroll | Lenis                  | Driven by `gsap.ticker`, not its own RAF loop.                                 |
+| CMS + auth    | Payload 3              | Runs in-process at `/admin`. Postgres.                                         |
 
 ## Commands
 

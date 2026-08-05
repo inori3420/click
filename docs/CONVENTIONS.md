@@ -119,11 +119,29 @@ Rules:
 - SCSS class names: `camelCase`, so `styles.resourceCard` reads naturally
 - Payload collection slugs: plural and lowercase (`resources`, `members`)
 
+## Formatting
+
+Prettier owns it. Do not argue with it by hand:
+
+```bash
+npm run format         # write
+npm run format:check   # verify
+```
+
+`.prettierrc.json` was derived from the code that already existed rather than
+taken from defaults — no semicolons, single quotes, 100 columns. Point your
+editor at it, or it will keep flipping quotes on every file you touch and bury
+real changes in noise.
+
+`src/payload-types.ts` and `src/app/(payload)/` are ignored: both are generated,
+and formatting them only means regeneration undoes it.
+
 ## Before you commit
 
 ```bash
 npm run typecheck
 npm run lint
+npm run format:check
 ```
 
 If a collection changed, `npm run generate:types` too — and commit the

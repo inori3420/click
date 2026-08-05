@@ -39,7 +39,6 @@ export const DURATION = {
  * for anything that needs to respond to the setting changing mid-session.
  */
 export const prefersReducedMotion = (): boolean =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export { Draggable, Flip, gsap, Observer, ScrollToPlugin, ScrollTrigger, SplitText, useGSAP }

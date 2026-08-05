@@ -1,4 +1,4 @@
-@use "abstracts" as *;
+@use 'abstracts' as *;
 
 // Runtime tokens as custom properties; anything static lives in
 // abstracts/_tokens.scss.
@@ -77,8 +77,8 @@
   --duration-fast: 0.2s;
   --duration-base: 0.4s;
   --duration-slow: 0.8s;
-  --ease-out: #{ease("out")};
-  --ease-in-out: #{ease("in-out")};
+  --ease-out: #{ease('out')};
+  --ease-in-out: #{ease('in-out')};
 
   color-scheme: light;
 }

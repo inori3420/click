@@ -9,7 +9,12 @@ import { getPayload } from 'payload'
  *   npm run seed
  */
 
-const CATEGORY = { title: 'Buttons', slug: 'buttons', description: 'Buttons that earn their hover.', order: 0 }
+const CATEGORY = {
+  title: 'Buttons',
+  slug: 'buttons',
+  description: 'Buttons that earn their hover.',
+  order: 0,
+}
 
 const TAGS = [
   { title: 'GSAP', slug: 'gsap' },
@@ -245,8 +250,16 @@ const RESOURCES = [
     componentKey: 'magnetic-button',
     tagSlugs: ['gsap', 'hover', 'magnetic', 'pointer'],
     files: [
-      { filename: 'components/magnetic-button.tsx', language: 'tsx' as const, code: MAGNETIC_SOURCE },
-      { filename: 'components/magnetic-button.css', language: 'css' as const, code: MAGNETIC_STYLES },
+      {
+        filename: 'components/magnetic-button.tsx',
+        language: 'tsx' as const,
+        code: MAGNETIC_SOURCE,
+      },
+      {
+        filename: 'components/magnetic-button.css',
+        language: 'css' as const,
+        code: MAGNETIC_STYLES,
+      },
     ],
     webflowJs: MAGNETIC_WEBFLOW_JS,
     webflowHtml: `<button data-magnetic data-magnetic-strength="18" class="magnetic">
@@ -271,8 +284,16 @@ const RESOURCES = [
     componentKey: 'text-swap-button',
     tagSlugs: ['gsap', 'hover', 'text'],
     files: [
-      { filename: 'components/text-swap-button.tsx', language: 'tsx' as const, code: TEXT_SWAP_SOURCE },
-      { filename: 'components/text-swap-button.css', language: 'css' as const, code: TEXT_SWAP_STYLES },
+      {
+        filename: 'components/text-swap-button.tsx',
+        language: 'tsx' as const,
+        code: TEXT_SWAP_SOURCE,
+      },
+      {
+        filename: 'components/text-swap-button.css',
+        language: 'css' as const,
+        code: TEXT_SWAP_STYLES,
+      },
     ],
     webflowJs: '// See the React implementation — the Webflow port is not written yet.',
     webflowHtml: '',
@@ -299,8 +320,7 @@ const run = async () => {
   })
 
   const category =
-    existingCategory.docs[0] ??
-    (await payload.create({ collection: 'categories', data: CATEGORY }))
+    existingCategory.docs[0] ?? (await payload.create({ collection: 'categories', data: CATEGORY }))
 
   payload.logger.info(`category: ${category.title} (id ${category.id})`)
 
