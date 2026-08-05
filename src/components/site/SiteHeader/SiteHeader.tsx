@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { countResources } from '@/lib/resources'
 
 import { AptoLogo } from '../AptoLogo'
+import { HeaderReveal } from './HeaderReveal'
 import styles from './SiteHeader.module.scss'
 
 /**
@@ -18,7 +19,7 @@ export async function SiteHeader() {
   const resourceCount = await countResources()
 
   return (
-    <header className={styles.header}>
+    <HeaderReveal>
       <div className={styles.inner}>
         <Link href="/" className={styles.brand} aria-label="apto — home">
           <AptoLogo className={styles.logo} />
@@ -45,7 +46,7 @@ export async function SiteHeader() {
           </Button>
         </div>
       </div>
-    </header>
+    </HeaderReveal>
   )
 }
 
