@@ -32,7 +32,9 @@
   fill: none;
 }
 
-// Only one glyph is ever visible; which one depends on the resolved theme.
+// Only one glyph is ever visible. The site is light unless `data-theme` says
+// otherwise, so that attribute is the only thing this needs to watch — keying
+// off prefers-color-scheme would show a moon on a light page.
 .moon {
   display: none;
 }
@@ -45,18 +47,5 @@
 
   .moon {
     display: block;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme='light'])) {
-    .sun,
-    .rays {
-      display: none;
-    }
-
-    .moon {
-      display: block;
-    }
   }
 }

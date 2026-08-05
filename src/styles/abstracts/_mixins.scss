@@ -97,6 +97,18 @@ $root-font-size: 16px;
   }
 }
 
+/// Makes an element the hover/focus trigger for a <RollingText> inside it.
+///
+/// The handoff is a custom property rather than a descendant selector: CSS
+/// Modules hashes class names per file, so a parent's stylesheet has no way to
+/// name the child's classes. Custom properties inherit straight through.
+@mixin roll-trigger {
+  &:hover,
+  &:focus-visible {
+    --roll: 1;
+  }
+}
+
 /// Keyboard-only focus ring. Matches the ring GSAP-driven components draw.
 @mixin focus-ring($offset: 2px) {
   &:focus-visible {

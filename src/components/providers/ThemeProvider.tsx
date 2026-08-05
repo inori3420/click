@@ -74,10 +74,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const toggle = useCallback(() => {
-    const current = document.documentElement.dataset.theme
-    const isDark =
-      current === 'dark' ||
-      (!current && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    // The site renders light unless `data-theme` says dark — the OS preference
+    // is deliberately not consulted, so it must not be consulted here either.
+    const isDark = document.documentElement.dataset.theme === 'dark'
 
     setTheme(isDark ? 'light' : 'dark')
   }, [setTheme])

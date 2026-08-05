@@ -91,14 +91,11 @@
   color-scheme: dark;
 }
 
-// Follow the OS by default…
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    @include dark-tokens;
-  }
-}
-
-// …but let an explicit choice win either way.
+// Light is the design, so it is the default regardless of the OS preference —
+// a visitor whose system is dark still lands on the light site.
+//
+// Dark is kept, but only reachable by an explicit choice through the toggle.
+// To follow the OS again, restore the prefers-color-scheme block here.
 :root[data-theme='dark'] {
   @include dark-tokens;
 }

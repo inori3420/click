@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { RollingText } from '@/components/motion/RollingText'
 import { countResources } from '@/lib/resources'
 
 import { AptoLogo } from './AptoLogo'
@@ -25,12 +26,12 @@ export async function SiteHeader() {
         <div className={styles.actions}>
           <nav className={styles.pill} aria-label="Main">
             <Link href="/demo" className={styles.pillLink}>
-              Collection
+              <RollingText>Collection</RollingText>
               <span className={styles.badge}>{resourceCount}</span>
             </Link>
 
             <Link href="/plans" className={styles.pillLink}>
-              Plan
+              <RollingText>Plan</RollingText>
             </Link>
           </nav>
 
@@ -39,7 +40,7 @@ export async function SiteHeader() {
           </Link>
 
           <Link href="/join" className={styles.join}>
-            Join
+            <RollingText>Join</RollingText>
           </Link>
         </div>
       </div>

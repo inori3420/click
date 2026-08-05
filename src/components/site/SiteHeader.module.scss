@@ -58,14 +58,13 @@
   padding-inline: 1rem;
   border-radius: radius('full');
   font-size: 0.9375rem;
+  font-weight: 500;
   color: var(--color-text);
-  transition: color var(--duration-fast) var(--ease-out);
 
+  // No colour change on hover — the roll is the affordance, and dimming the
+  // label at the same time reads as two effects fighting.
+  @include roll-trigger;
   @include focus-ring(-2px);
-
-  &:hover {
-    color: var(--color-text-muted);
-  }
 }
 
 .badge {
@@ -123,11 +122,7 @@
   color: var(--color-accent-contrast);
   font-size: 0.9375rem;
   font-weight: 500;
-  transition: background-color var(--duration-fast) var(--ease-out);
 
+  @include roll-trigger;
   @include focus-ring;
-
-  &:hover {
-    background-color: var(--lime-400);
-  }
 }
