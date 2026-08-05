@@ -1,0 +1,75 @@
+@use 'abstracts' as *;
+
+// Runtime tokens. Everything the theme toggle can change lives here as a
+// custom property; everything static lives in abstracts/_tokens.scss.
+//
+// Theming rule: `data-theme` on <html> always wins, so the toggle can override
+// the OS preference in both directions.
+
+:root {
+  // --- Palette primitives (never referenced directly by components) ---
+  --ink-0: #ffffff;
+  --ink-50: #f6f6f7;
+  --ink-100: #ebebed;
+  --ink-200: #d8d8dd;
+  --ink-400: #8a8a94;
+  --ink-600: #4a4a52;
+  --ink-800: #1c1c20;
+  --ink-900: #121215;
+  --ink-950: #0a0a0c;
+
+  --accent: #5b5bd6;
+  --accent-contrast: #ffffff;
+
+  // --- Semantic tokens (this is what components use) ---
+  --color-bg: var(--ink-0);
+  --color-bg-subtle: var(--ink-50);
+  --color-surface: var(--ink-0);
+  --color-border: var(--ink-200);
+  --color-text: var(--ink-900);
+  --color-text-muted: var(--ink-600);
+  --color-text-faint: var(--ink-400);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-focus: var(--accent);
+
+  // --- Layout ---
+  --container-max: 90rem;
+  --gutter: #{fluid(1.25rem, 2.5rem)};
+  --section-gap: #{fluid(4rem, 8rem)};
+  --header-height: 4rem;
+
+  // --- Motion ---
+  // Durations are read by both CSS and GSAP so a single change retunes the app.
+  --duration-fast: 0.2s;
+  --duration-base: 0.4s;
+  --duration-slow: 0.8s;
+  --ease-out: #{ease('out')};
+  --ease-in-out: #{ease('in-out')};
+
+  color-scheme: light;
+}
+
+@mixin dark-tokens {
+  --color-bg: var(--ink-950);
+  --color-bg-subtle: var(--ink-900);
+  --color-surface: var(--ink-800);
+  --color-border: #26262c;
+  --color-text: var(--ink-50);
+  --color-text-muted: var(--ink-400);
+  --color-text-faint: var(--ink-600);
+
+  color-scheme: dark;
+}
+
+// Follow the OS by default…
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-tokens;
+  }
+}
+
+// …but let an explicit choice win either way.
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}

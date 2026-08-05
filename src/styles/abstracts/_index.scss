@@ -1,0 +1,11 @@
+// The single entry point for every .module.scss file in the app.
+// Because `src/styles` is on Sass's load path (see next.config.ts), any module
+// can pull in the whole toolkit with one line:
+//
+//   @use 'abstracts' as *;
+//
+// This forwards only functions, mixins and variables — it must never emit CSS,
+// or every module would ship a duplicate copy of it.
+
+@forward 'tokens';
+@forward 'mixins';

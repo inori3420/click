@@ -1,0 +1,76 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'tokens' as *;
+
+/// Min-width media query. Mobile-first — write the small layout, then widen.
+@mixin from($key) {
+  @media (min-width: breakpoint($key)) {
+    @content;
+  }
+}
+
+/// Max-width media query. Use sparingly, only for genuine mobile-only rules.
+@mixin until($key) {
+  @media (max-width: (breakpoint($key) - 0.02px)) {
+    @content;
+  }
+}
+
+/// Fluid value between two breakpoints, without a media query.
+@function fluid($min, $max, $from: 'sm', $to: 'xl') {
+  $from-px: math.div(breakpoint($from), 1px);
+  $to-px: math.div(breakpoint($to), 1px);
+  $slope: math.div($max - $min, $to-px - $from-px);
+  $intercept: $min - $slope * $from-px;
+
+  @return clamp(#{$min}, #{$intercept} + #{$slope * 100}vw, #{$max});
+}
+
+/// Apply a step from the fluid type scale.
+@mixin type($key) {
+  $step: map.get($type-scale, $key);
+  font-size: fluid(map.get($step, min), map.get($step, max));
+}
+
+/// The page gutter + max content width, used by every section wrapper.
+@mixin container($width: var(--container-max)) {
+  width: 100%;
+  max-width: $width;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/// Visually hide while keeping the element available to screen readers.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Opt out of an animation for users who asked for less motion.
+/// Every non-decorative animation in the app should be wrapped in this.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// Keyboard-only focus ring. Matches the ring GSAP-driven components draw.
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: $offset;
+  }
+}
