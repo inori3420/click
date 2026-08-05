@@ -19,7 +19,8 @@ against a real Postgres.
 
 Built in this order, because each step unblocks the next:
 
-1. **Layout shell** — header, footer, page transition.
+1. **Landing page** — cleared back to a blank stub; being designed section by
+   section from scratch. The footer went with it.
 2. **Vault index** (`/demo`) — category sidebar, resource grid, search,
    free/locked badges.
 3. **Resource detail** (`/demo/[slug]`) — live React preview, copy-paste code

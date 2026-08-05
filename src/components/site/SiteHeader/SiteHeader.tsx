@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { RollingText } from '@/components/motion/RollingText'
 import { countResources } from '@/lib/resources'
 
-import { AptoLogo } from './AptoLogo'
+import { AptoLogo } from '../AptoLogo'
 import styles from './SiteHeader.module.scss'
 
 /**

@@ -56,9 +56,12 @@
   // to 1.9:1. Hence two tokens: one for filled surfaces, one for lines.
   --color-accent: var(--lime-300);
   --color-accent-contrast: var(--stone-950);
-  // Never --color-accent here: lime-500 as a line on this background is
-  // 1.9:1, well under the 3:1 a focus indicator needs. Lime-700 is 4.8:1.
-  --color-focus: var(--lime-700);
+  // Focus ring. Lime-400 is 1.4:1 against the page — well under the 3:1 a
+  // focus indicator needs, so on light surfaces this ring is close to
+  // invisible. It reads fine against dark fills (11.6:1). Kept as a deliberate
+  // choice; if keyboard users start losing their place, either move to
+  // lime-700 (4.8:1) or pair this with a dark outer ring.
+  --color-focus: var(--lime-400);
   // Selection fill. Text over it reads at 13.9:1, but the fill itself is only
   // 1.2:1 against the page — a quiet highlight, legible but easy to miss.
   --color-selected: var(--stone-200);
