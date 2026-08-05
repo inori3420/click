@@ -82,14 +82,15 @@ const MAGNETIC_STYLES = `.magnetic {
   min-width: 11rem;
   padding: 1rem 2rem;
   border-radius: 999px;
-  background: #121215;
-  color: #fff;
+  background: #0c0a09;
+  color: #fafaf9;
   font-weight: 500;
   transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .magnetic:hover {
-  background: #5b5bd6;
+  background: #a3e635;
+  color: #0c0a09;
 }
 
 .magnetic > span {
@@ -194,9 +195,9 @@ const TEXT_SWAP_STYLES = `.swap {
   justify-content: center;
   padding: 1rem 2rem;
   overflow: hidden;
-  border: 1px solid #121215;
+  border: 1px solid #0c0a09;
   border-radius: 999px;
-  color: #121215;
+  color: #0c0a09;
   font-weight: 500;
   isolation: isolate;
 }
@@ -205,7 +206,7 @@ const TEXT_SWAP_STYLES = `.swap {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #121215;
+  background: #0c0a09;
   transform: scaleY(0);
   transform-origin: bottom center;
 }
@@ -230,7 +231,7 @@ const TEXT_SWAP_STYLES = `.swap {
 }
 
 .swap-in {
-  color: #fff;
+  color: #fafaf9;
   transform: translateY(110%);
 }
 `
@@ -320,6 +321,20 @@ const run = async () => {
   payload.logger.info(`tags: ${tagIds.size}`)
 
   // --- Resources --------------------------------------------------------
+  // `npm run seed:reset` deletes the seeded resources first, so a change to the
+  // snippets above actually reaches the database. It only ever touches the
+  // slugs defined in this file — anything an editor added by hand survives.
+  if (process.env.SEED_RESET === '1') {
+    for (const resource of RESOURCES) {
+      const { docs } = await payload.delete({
+        collection: 'resources',
+        where: { slug: { equals: resource.slug } },
+      })
+
+      if (docs.length > 0) payload.logger.warn(`deleted for reseed: ${resource.slug}`)
+    }
+  }
+
   for (const resource of RESOURCES) {
     const found = await payload.find({
       collection: 'resources',
