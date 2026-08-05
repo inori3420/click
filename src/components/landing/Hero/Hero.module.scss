@@ -47,30 +47,6 @@
   margin-block-start: 2rem;
 }
 
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  height: 2.5rem;
-  padding-inline: 1.5rem;
-  border-radius: radius('md');
-  font-size: 1rem;
-  font-weight: 500;
-
-  @include roll-trigger;
-  @include focus-ring(3px);
-}
-
-.primary {
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
-}
-
-.secondary {
-  background-color: var(--stone-900);
-  color: var(--stone-50);
-}
-
 .rows {
   display: flex;
   flex-direction: column;

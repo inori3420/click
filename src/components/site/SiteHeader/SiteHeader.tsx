@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { RollingText } from '@/components/motion/RollingText'
+import { Button } from '@/components/ui/Button'
 import { countResources } from '@/lib/resources'
 
 import { AptoLogo } from '../AptoLogo'
@@ -39,9 +40,9 @@ export async function SiteHeader() {
             <AccountIcon />
           </Link>
 
-          <Link href="/join" className={styles.join}>
-            <RollingText>Join</RollingText>
-          </Link>
+          <Button href="/join" size="sm">
+            Join
+          </Button>
         </div>
       </div>
     </header>

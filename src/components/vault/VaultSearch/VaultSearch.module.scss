@@ -19,7 +19,7 @@
   width: min(100%, 16rem);
   padding: 0.5rem 2.25rem 0.5rem 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: radius('sm');
+  border-radius: radius('md');
   background-color: var(--color-bg-subtle);
   color: var(--color-text);
   font-size: 0.9375rem;
@@ -49,7 +49,7 @@
   height: 1.25rem;
   padding-inline: 0.25rem;
   border: 1px solid var(--color-border);
-  border-radius: radius('sm');
+  border-radius: radius('md');
   color: var(--color-text-faint);
   font-family: inherit;
   font-size: 0.6875rem;

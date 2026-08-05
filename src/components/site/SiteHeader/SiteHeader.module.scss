@@ -108,20 +108,3 @@
 }
 
 // --- Join ----------------------------------------------------------------
-
-.join {
-  display: inline-flex;
-  align-items: center;
-  height: 2.375rem;
-  padding-inline: 1.125rem;
-  // Square against the two pills beside it — the contrast in shape is what
-  // makes it read as the primary action.
-  border-radius: radius('sm');
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
-  font-size: 0.9375rem;
-  font-weight: 500;
-
-  @include roll-trigger;
-  @include focus-ring;
-}

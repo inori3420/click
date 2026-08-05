@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Button } from '@/components/ui/Button'
 
 import styles from './ComingSoon.module.scss'
 
@@ -14,9 +14,7 @@ export function ComingSoon({ title, body }: { title: string; body: string }) {
         <h1 className={styles.title}>{title}</h1>
         <p className={styles.body}>{body}</p>
 
-        <Link href="/demo" className={styles.cta}>
-          Browse the collection
-        </Link>
+        <Button href="/demo">Browse the collection</Button>
       </div>
     </main>
   )

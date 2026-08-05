@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Button } from '@/components/ui/Button'
 
 import styles from './LockedNotice.module.scss'
 
@@ -14,9 +14,7 @@ export function LockedNotice() {
         Subscribe to unlock the code for this and every other Pro resource in the vault.
       </p>
 
-      <Link href="/plans" className={styles.cta}>
-        See plans
-      </Link>
+      <Button href="/plans">See plans</Button>
     </div>
   )
 }

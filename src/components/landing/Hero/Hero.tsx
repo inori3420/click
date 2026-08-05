@@ -1,6 +1,5 @@
-import Link from 'next/link'
-
 import { Marquee } from '@/components/motion/Marquee'
+import { Button } from '@/components/ui/Button'
 import { ResourceTile } from '@/components/vault/ResourceTile'
 import { countResources, listResources, type VaultResource } from '@/lib/resources'
 
@@ -44,13 +43,13 @@ export async function Hero() {
         </p>
 
         <div className={styles.actions}>
-          <Link href="/demo" className={styles.primary}>
-            Browse {count} {count === 1 ? 'component' : 'components'}
-          </Link>
+          <Button href="/demo">
+            {`Browse ${count} ${count === 1 ? 'component' : 'components'}`}
+          </Button>
 
-          <Link href="/join" className={styles.secondary}>
+          <Button href="/join" variant="secondary">
             Join the Free Tier
-          </Link>
+          </Button>
         </div>
       </div>
 

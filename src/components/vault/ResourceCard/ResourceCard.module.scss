@@ -9,7 +9,7 @@
 
 .media {
   position: relative;
-  border-radius: radius('md');
+  border-radius: radius('lg');
   border: 1px solid var(--color-border);
   overflow: hidden;
   transition: border-color var(--duration-base) var(--ease-out);
@@ -70,7 +70,7 @@
 .link {
   @include focus-ring;
 
-  border-radius: radius('sm');
+  border-radius: radius('md');
 }
 
 .tags {
