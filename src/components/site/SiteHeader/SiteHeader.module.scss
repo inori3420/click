@@ -4,7 +4,9 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  backdrop-filter: blur(12px);
+  // No background and no blur: each control group below carries its own fill,
+  // so the bar does not need one. The wordmark is the exception — it is bare
+  // ink, so anything dark scrolling under it will swallow it.
 }
 
 .inner {
