@@ -1,9 +1,0 @@
-{
-  "repositoryName": "click-gallery",
-  "routes": [
-    {
-      "type": "button",
-      "path": "/buttons/:uid"
-    }
-  ]
-}
