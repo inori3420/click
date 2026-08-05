@@ -35,7 +35,7 @@ export async function Hero() {
   return (
     <section className={styles.hero}>
       <div className={styles.inner}>
-        <h1 className={styles.title}>Your go to gallery for the work that get notices.</h1>
+        <h1 className={styles.title}>Your go-to gallery for the work that gets noticed.</h1>
 
         <p className={styles.subtitle}>
           Production-grade GSAP. React and HTML/CSS/JS for each. A new free component joins the pack
