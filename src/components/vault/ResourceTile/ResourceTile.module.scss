@@ -14,7 +14,7 @@
   // 6px. Left literal rather than rounded to the nearest token, since the spec
   // was given in exact pixels.
   border-radius: 6px;
-  background-color: var(--stone-900);
+  background-color: var(--color-inverse-surface);
 }
 
 .preview {
@@ -24,7 +24,7 @@
   overflow: hidden;
   // Shows through while a video is still loading, so the card never flashes
   // the dark frame colour.
-  background-color: var(--stone-300);
+  background-color: var(--color-placeholder);
 
   // Whatever lands here fills the frame. Targeted as a child rather than by
   // class because the fallbacks come from other modules, whose class names are
@@ -48,7 +48,7 @@
 
 .title {
   padding: 6px 8px;
-  color: var(--stone-50);
+  color: var(--color-inverse-text);
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: -0.01em;

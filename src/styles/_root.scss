@@ -54,6 +54,17 @@
   // Lime is a *fill*, not an ink. As a background it is excellent — lime-500
   // carries stone-950 text at 10:1 — but as text on a light page it collapses
   // to 1.9:1. Hence two tokens: one for filled surfaces, one for lines.
+  // A panel that deliberately runs opposite the page: the secondary button and
+  // the showcase tile frame. Named for the *role* — "the inverse of whatever
+  // the page is" — not for the colour, so dark mode repoints these two lines
+  // and both components follow without being touched.
+  // Text on it reads at 16.7:1.
+  --color-inverse-surface: var(--stone-900);
+  --color-inverse-text: var(--stone-50);
+  // Sits under media while it loads, so a frame never flashes through to the
+  // panel behind it. Light enough to read as "empty", not as a black hole.
+  --color-placeholder: var(--stone-300);
+
   --color-accent: var(--lime-300);
   --color-accent-contrast: var(--stone-950);
   // Focus ring. Lime-400 is 1.4:1 against the page — well under the 3:1 a

@@ -202,12 +202,10 @@ Dimensions are exact pixels from the design: 6px outer radius, 4px inner, 8px
 padding, 12px preview→title gap, 6px/8px title padding. The 6px is deliberately
 off the radius scale (which jumps 4 → 8) rather than rounded to a token.
 
-**Known exception:** this tile and `Button`'s `secondary` variant reach straight
-for `--stone-900` / `--stone-50`, breaking the semantic-token rule below. Both
-are dark-on-light by design rather than by theme, and there is no semantic name
-for "always dark regardless of theme" yet. They are the two files that will need
-touching when dark mode lands — adding `--color-inverse-surface` /
-`--color-inverse-text` is the fix.
+Colours come from `--color-inverse-surface` / `--color-inverse-text` — the panel
+runs opposite the page by design, and naming that role rather than the colour is
+what keeps dark mode a change to `_root.scss` alone. The loading fill is
+`--color-placeholder`.
 
 ### `ResourceCard`
 
