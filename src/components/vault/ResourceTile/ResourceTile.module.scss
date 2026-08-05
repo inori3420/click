@@ -1,19 +1,26 @@
 @use 'abstracts' as *;
 
 .tile {
+  display: flex;
+  flex-direction: column;
+  // Between the preview and the title block.
+  gap: 12px;
   flex-shrink: 0;
   // Sized so roughly three and a bit cards span a desktop viewport, matching
   // the design's partial cards at both edges.
   width: clamp(17rem, 27vw, 24rem);
-  padding: 0.75rem;
-  border-radius: radius('2xl');
+  padding: 8px;
+  // Off the radius scale — the design system jumps 4px to 8px with nothing at
+  // 6px. Left literal rather than rounded to the nearest token, since the spec
+  // was given in exact pixels.
+  border-radius: 6px;
   background-color: var(--stone-900);
 }
 
 .preview {
   position: relative;
   aspect-ratio: 10 / 7;
-  border-radius: radius('xl');
+  border-radius: radius('md');
   overflow: hidden;
   // Shows through while a video is still loading, so the card never flashes
   // the dark frame colour.
@@ -40,18 +47,9 @@
 }
 
 .title {
-  padding: 0.75rem 0.25rem 0.25rem;
+  padding: 6px 8px;
   color: var(--stone-50);
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: -0.01em;
-}
-
-.link {
-  border-radius: radius('sm');
-
-  &:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
 }

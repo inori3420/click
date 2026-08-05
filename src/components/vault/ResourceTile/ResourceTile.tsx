@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { DemoStage } from '@/components/vault/DemoStage'
 import type { VaultResource } from '@/lib/resources'
@@ -14,9 +13,10 @@ import styles from './ResourceTile.module.scss'
  * then the live demo. No resource carries a video yet, so without the fallback
  * the hero would be a row of empty grey boxes on day one.
  *
- * Not a link wrapping the whole card: the live-demo fallback renders a real
- * <button>, and interactive content inside an anchor is invalid HTML that
- * breaks keyboard navigation. The title carries the link instead.
+ * Nothing here links anywhere: these cards are a showcase, and the marquee
+ * duplicates each one, so linking would put every destination in the tab order
+ * twice. The title is a plain label for the same reason it is not a heading —
+ * two dozen of them would wreck the page's heading outline.
  */
 export function ResourceTile({ resource }: { resource: VaultResource }) {
   const video = typeof resource.previewVideo === 'object' ? resource.previewVideo : null
@@ -53,11 +53,7 @@ export function ResourceTile({ resource }: { resource: VaultResource }) {
         )}
       </div>
 
-      <h3 className={styles.title}>
-        <Link href={`/demo/${resource.slug}`} className={styles.link}>
-          {resource.title}
-        </Link>
-      </h3>
+      <p className={styles.title}>{resource.title}</p>
     </article>
   )
 }
