@@ -1,6 +1,6 @@
-@use 'abstracts' as *;
-@use 'reset';
-@use 'root';
+@use "abstracts" as *;
+@use "reset";
+@use "root";
 
 // The only global stylesheet. Everything else is a *.module.scss colocated
 // with its component — if a rule needs to be global, it belongs here and
@@ -9,20 +9,24 @@
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  @include type('base');
+  // next/font already bakes a metric-matched fallback into these variables —
+  // appending another stack here would only add dead entries after it.
+  font-family: var(--font-sans);
+  @include type("base");
 }
 
 code,
 kbd,
 pre,
 samp {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
 }
 
 ::selection {
-  background-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+  background-color: var(--color-selected);
+  // Not --color-accent-contrast: that token means "text that sits on the
+  // accent fill", and this fill is stone. Reads at 7.0:1.
+  color: var(--color-text);
 }
 
 // Lenis needs these to take over scrolling. Sourced from lenis' own stylesheet

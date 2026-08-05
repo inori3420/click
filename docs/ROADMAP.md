@@ -3,7 +3,7 @@
 ## Done — infrastructure
 
 - Next.js 16 + TypeScript, App Router, Turbopack
-- SCSS Modules with a token layer, fluid type scale and light/dark theming
+- SCSS Modules with a token layer and fluid type scale, light theme only
 - Lenis smooth scroll driven by `gsap.ticker`, synced to ScrollTrigger
 - GSAP with all plugins registered once
 - Payload CMS at `/admin`, Postgres
@@ -19,7 +19,7 @@ against a real Postgres.
 
 Built in this order, because each step unblocks the next:
 
-1. **Layout shell** — header, theme toggle, footer, page transition.
+1. **Layout shell** — header, footer, page transition.
 2. **Vault index** (`/demo`) — category sidebar, resource grid, search,
    free/locked badges.
 3. **Resource detail** (`/demo/[slug]`) — live React preview, copy-paste code
@@ -27,6 +27,13 @@ Built in this order, because each step unblocks the next:
 4. **Demo registry** — the map from `react.componentKey` to a real component,
    plus the first button demos.
 5. **Locked state** — the upgrade prompt that renders when `resource.locked`.
+
+## Later — dark theme
+
+The semantic token layer is already in place, so this is one override block in
+`src/styles/_root.scss` plus whatever control surfaces it. Every colour pair
+needs re-checking for contrast against the dark background; the light values
+do not carry over.
 
 ## Later — accounts and billing
 

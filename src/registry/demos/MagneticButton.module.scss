@@ -1,0 +1,33 @@
+@use 'abstracts' as *;
+
+.button {
+  --magnetic-bg: var(--color-text);
+  --magnetic-fg: var(--color-bg);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 11rem;
+  padding: 1rem 2rem;
+  border-radius: radius('full');
+  background-color: var(--magnetic-bg);
+  color: var(--magnetic-fg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  // GSAP owns transform; a transition here would fight the tween.
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  @include focus-ring(4px);
+
+  &:hover {
+    --magnetic-bg: var(--color-accent);
+    --magnetic-fg: var(--color-accent-contrast);
+  }
+}
+
+.label {
+  display: block;
+  pointer-events: none;
+}

@@ -37,9 +37,10 @@ Rules:
 - **Mobile-first.** Write the small layout, widen with `@include from(...)`.
   `until()` exists for genuinely mobile-only rules; reach for it rarely.
 - **Colours come from semantic tokens** — `var(--color-text)`, never
-  `var(--ink-900)` and never a literal hex. The palette primitives in
-  `_root.scss` exist so the semantic layer has something to point at; components
-  do not touch them, or the theme toggle stops working.
+  `var(--stone-900)` and never a literal hex. The palette primitives in
+  `_root.scss` exist so the semantic layer has something to point at. A
+  component that reaches past the semantic names is the one that will have to
+  be rewritten when dark mode lands.
 - **Never nest more than two levels.** Modules already scope class names, so
   nesting buys nothing but specificity problems.
 - **No global class names outside `styles/globals.scss`,** and anything added

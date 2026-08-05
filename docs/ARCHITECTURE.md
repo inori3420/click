@@ -103,10 +103,16 @@ SCSS Modules, no utility framework. `src/styles/abstracts` is on Sass' load path
 
 Static design decisions (breakpoints, type scale, easing curves) are Sass values
 in `abstracts/_tokens.scss`. Anything the browser must resolve at runtime —
-everything the theme toggle changes — is a CSS custom property in
+everything a future theme would change — is a CSS custom property in
 `styles/_root.scss`. The split is the point: Sass values cost nothing at
 runtime, custom properties can be swapped live.
 
-Theme resolution order: an explicit `data-theme` on `<html>` always beats the OS
-preference, in both directions. An inline script in the site layout applies the
-stored choice before first paint so dark-mode visitors never see a white flash.
+The site is light only. Dark is planned but not built, so there is no toggle,
+no stored preference and no `prefers-color-scheme` branch — a half-finished
+theme behind a switch is worse than one theme done well.
+
+A second split keeps that cheap to revisit. Colours are declared twice: palette
+primitives (`--stone-500`, `--lime-400`) and semantic names pointing at them
+(`--color-text`, `--color-accent`). Components may only read the semantic layer.
+Adding dark later is therefore one override block repointing those names — no
+component changes, because no component knows which stone step it is rendering.

@@ -1,0 +1,44 @@
+@use 'abstracts' as *;
+
+// Room for descenders — without it the mask shears the tails off p, y and g,
+// which is the classic way this effect goes wrong. The negative margin gives
+// the space back so the label still sits on its normal baseline.
+$descender-room: 0.18em;
+
+.roll {
+  display: inline-grid;
+  // Both copies share one grid cell, so the box never changes size mid-roll.
+  grid-template: 1fr / 1fr;
+  overflow: hidden;
+  padding-block: $descender-room;
+  margin-block: -$descender-room;
+}
+
+// The trigger is `--roll`, set by whichever ancestor owns the hover area —
+// see the `roll-trigger` mixin. A custom property is what makes that possible:
+// an ancestor selector cannot reach these class names, because CSS Modules
+// hashes them per file.
+.line {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+// Each copy travels its own height *plus* the descender padding. A plain 100%
+// only clears the content box, leaving a sliver of the waiting copy inside the
+// padded clip area — invisible at this size only because it lands in the
+// half-leading above the caps, and visible the moment the type scale changes.
+$travel: calc(100% + #{$descender-room * 2});
+
+.line:first-child {
+  transform: translateY(calc(var(--roll, 0) * -1 * #{$travel}));
+}
+
+.line:last-child {
+  transform: translateY(calc((1 - var(--roll, 0)) * #{$travel}));
+}
+
+@include motion-safe {
+  .line {
+    transition: transform 0.42s var(--ease-out);
+  }
+}

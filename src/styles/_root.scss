@@ -1,75 +1,81 @@
-@use 'abstracts' as *;
+@use "abstracts" as *;
 
-// Runtime tokens. Everything the theme toggle can change lives here as a
-// custom property; everything static lives in abstracts/_tokens.scss.
+// Runtime tokens as custom properties; anything static lives in
+// abstracts/_tokens.scss.
 //
-// Theming rule: `data-theme` on <html> always wins, so the toggle can override
-// the OS preference in both directions.
+// The site is light only. Dark is planned but not built, so there is no toggle,
+// no stored preference, and no prefers-color-scheme branch — shipping a half
+// theme behind a switch is worse than shipping one theme well.
+//
+// The split below is what keeps that a cheap decision to revisit: components
+// only ever read the *semantic* tokens, never the palette primitives. Adding
+// dark later means one `:root[data-theme='dark']` block that repoints the
+// semantic names — no component has to change.
 
 :root {
   // --- Palette primitives (never referenced directly by components) ---
-  --ink-0: #ffffff;
-  --ink-50: #f6f6f7;
-  --ink-100: #ebebed;
-  --ink-200: #d8d8dd;
-  --ink-400: #8a8a94;
-  --ink-600: #4a4a52;
-  --ink-800: #1c1c20;
-  --ink-900: #121215;
-  --ink-950: #0a0a0c;
+  // Stone is the neutral the whole interface is built from; Lime is the accent.
+  --stone-50: #fafaf9;
+  --stone-100: #f5f5f4;
+  --stone-200: #e7e5e4;
+  --stone-300: #d6d3d1;
+  --stone-400: #a8a29e;
+  --stone-500: #78716c;
+  --stone-600: #57534e;
+  --stone-700: #44403c;
+  --stone-800: #292524;
+  --stone-900: #1c1917;
+  --stone-950: #0c0a09;
 
-  --accent: #5b5bd6;
-  --accent-contrast: #ffffff;
+  --lime-50: #f7fee7;
+  --lime-100: #ecfccb;
+  --lime-200: #d9f99d;
+  --lime-300: #bef264;
+  --lime-400: #a3e635;
+  --lime-500: #84cc16;
+  --lime-600: #65a30d;
+  --lime-700: #4d7c0f;
+  --lime-800: #3f6212;
+  --lime-900: #365314;
+  --lime-950: #1a2e05;
 
   // --- Semantic tokens (this is what components use) ---
-  --color-bg: var(--ink-0);
-  --color-bg-subtle: var(--ink-50);
-  --color-surface: var(--ink-0);
-  --color-border: var(--ink-200);
-  --color-text: var(--ink-900);
-  --color-text-muted: var(--ink-600);
-  --color-text-faint: var(--ink-400);
-  --color-accent: var(--accent);
-  --color-accent-contrast: var(--accent-contrast);
-  --color-focus: var(--accent);
+  --color-bg: var(--stone-50);
+  --color-bg-subtle: var(--stone-100);
+  --color-surface: #ffffff;
+  --color-border: var(--stone-200);
+  --color-text: var(--stone-900);
+  // 7.3:1 on the page background.
+  --color-text-muted: var(--stone-600);
+  // 4.6:1 — the lightest stone that still clears AA for body text. Stone-400
+  // looks right but lands at 2.4:1, so it is not an option for real content.
+  --color-text-faint: var(--stone-500);
+
+  // Lime is a *fill*, not an ink. As a background it is excellent — lime-500
+  // carries stone-950 text at 10:1 — but as text on a light page it collapses
+  // to 1.9:1. Hence two tokens: one for filled surfaces, one for lines.
+  --color-accent: var(--lime-300);
+  --color-accent-contrast: var(--stone-950);
+  // Never --color-accent here: lime-500 as a line on this background is
+  // 1.9:1, well under the 3:1 a focus indicator needs. Lime-700 is 4.8:1.
+  --color-focus: var(--lime-700);
+  // Selection fill. Text over it reads at 13.9:1, but the fill itself is only
+  // 1.2:1 against the page — a quiet highlight, legible but easy to miss.
+  --color-selected: var(--stone-200);
 
   // --- Layout ---
   --container-max: 90rem;
   --gutter: #{fluid(1.25rem, 2.5rem)};
   --section-gap: #{fluid(4rem, 8rem)};
-  --header-height: 4rem;
+  --header-height: 5.5rem;
 
   // --- Motion ---
   // Durations are read by both CSS and GSAP so a single change retunes the app.
   --duration-fast: 0.2s;
   --duration-base: 0.4s;
   --duration-slow: 0.8s;
-  --ease-out: #{ease('out')};
-  --ease-in-out: #{ease('in-out')};
+  --ease-out: #{ease("out")};
+  --ease-in-out: #{ease("in-out")};
 
   color-scheme: light;
-}
-
-@mixin dark-tokens {
-  --color-bg: var(--ink-950);
-  --color-bg-subtle: var(--ink-900);
-  --color-surface: var(--ink-800);
-  --color-border: #26262c;
-  --color-text: var(--ink-50);
-  --color-text-muted: var(--ink-400);
-  --color-text-faint: var(--ink-600);
-
-  color-scheme: dark;
-}
-
-// Follow the OS by default…
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    @include dark-tokens;
-  }
-}
-
-// …but let an explicit choice win either way.
-:root[data-theme='dark'] {
-  @include dark-tokens;
 }

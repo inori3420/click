@@ -1,16 +1,24 @@
-import styles from './page.module.scss'
+import { FeaturedStrip } from '@/components/landing/FeaturedStrip'
+import { FinalCta } from '@/components/landing/FinalCta'
+import { Hero } from '@/components/landing/Hero'
+import { LatestResources } from '@/components/landing/LatestResources'
+import { Manifesto } from '@/components/landing/Manifesto'
+import { ValueProps } from '@/components/landing/ValueProps'
+import { listResources } from '@/lib/resources'
 
-/**
- * Placeholder home page. The real UI gets built on top of this scaffold —
- * see docs/ROADMAP.md.
- */
-export default function HomePage() {
+export const dynamic = 'force-dynamic'
+
+export default async function HomePage() {
+  const resources = await listResources({ limit: 6 })
+
   return (
-    <main className={styles.main}>
-      <h1 className={styles.title}>Apto</h1>
-      <p className={styles.subtitle}>
-        Infrastructure is in place. Admin panel lives at <code>/admin</code>.
-      </p>
+    <main>
+      <Hero />
+      <FeaturedStrip resources={resources} />
+      <Manifesto />
+      <ValueProps />
+      <LatestResources resources={resources} />
+      <FinalCta />
     </main>
   )
 }
