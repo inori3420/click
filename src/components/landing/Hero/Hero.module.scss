@@ -4,7 +4,11 @@
   display: flex;
   flex-direction: column;
   gap: clamp(3rem, 7vw, 5rem);
-  padding-block-start: clamp(3rem, 8vw, 6rem);
+  // 7.5rem measured from the top of the page, not from the top of this box.
+  // The sticky header sits in flow above it, so its height comes off the
+  // padding — otherwise the heading lands 7.5rem below the bar rather than
+  // 7.5rem down the page. Tied to the token so it survives a taller header.
+  padding-block-start: calc(7.5rem - var(--header-height));
   // No bottom padding: the card rows are meant to run off the fold.
   overflow: hidden;
 }
