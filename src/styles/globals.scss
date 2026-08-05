@@ -1,6 +1,6 @@
-@use 'abstracts' as *;
-@use 'reset';
-@use 'root';
+@use "abstracts" as *;
+@use "reset";
+@use "root";
 
 // The only global stylesheet. Everything else is a *.module.scss colocated
 // with its component — if a rule needs to be global, it belongs here and
@@ -12,7 +12,7 @@ body {
   // next/font already bakes a metric-matched fallback into these variables —
   // appending another stack here would only add dead entries after it.
   font-family: var(--font-sans);
-  @include type('base');
+  @include type("base");
 }
 
 code,
@@ -23,7 +23,7 @@ samp {
 }
 
 ::selection {
-  background-color: var(--color-accent);
+  background-color: var(--color-selected);
   color: var(--color-accent-contrast);
 }
 

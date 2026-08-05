@@ -1,10 +1,16 @@
-@use 'abstracts' as *;
+@use "abstracts" as *;
 
-// Runtime tokens. Anything the theme toggle can change lives here as a custom
-// property; anything static lives in abstracts/_tokens.scss.
+// Runtime tokens as custom properties; anything static lives in
+// abstracts/_tokens.scss.
 //
-// Theming rule: `data-theme` on <html> always wins, so the toggle can override
-// the OS preference in both directions.
+// The site is light only. Dark is planned but not built, so there is no toggle,
+// no stored preference, and no prefers-color-scheme branch — shipping a half
+// theme behind a switch is worse than shipping one theme well.
+//
+// The split below is what keeps that a cheap decision to revisit: components
+// only ever read the *semantic* tokens, never the palette primitives. Adding
+// dark later means one `:root[data-theme='dark']` block that repoints the
+// semantic names — no component has to change.
 
 :root {
   // --- Palette primitives (never referenced directly by components) ---
@@ -48,10 +54,10 @@
   // Lime is a *fill*, not an ink. As a background it is excellent — lime-500
   // carries stone-950 text at 10:1 — but as text on a light page it collapses
   // to 1.9:1. Hence two tokens: one for filled surfaces, one for lines.
-  --color-accent: var(--lime-500);
+  --color-accent: var(--lime-300);
   --color-accent-contrast: var(--stone-950);
   // 4.8:1 on the light background. Never use --color-accent here.
-  --color-focus: var(--lime-700);
+  --color-focus: var(--lime-500);
 
   // --- Layout ---
   --container-max: 90rem;
@@ -64,8 +70,8 @@
   --duration-fast: 0.2s;
   --duration-base: 0.4s;
   --duration-slow: 0.8s;
-  --ease-out: #{ease('out')};
-  --ease-in-out: #{ease('in-out')};
+  --ease-out: #{ease("out")};
+  --ease-in-out: #{ease("in-out")};
 
   color-scheme: light;
 }
@@ -76,17 +82,18 @@
   --color-surface: var(--stone-900);
   --color-border: var(--stone-800);
   --color-text: var(--stone-100);
+  --color-selected: var(--stone-400);
   // 13.3:1 and 7.8:1 on the dark background.
   --color-text-muted: var(--stone-300);
   --color-text-faint: var(--stone-400);
 
   // A step lighter than the light theme's lime-500, so the fill keeps its
   // punch against a near-black page. Still 13:1 with stone-950 text.
-  --color-accent: var(--lime-400);
+  --color-accent: var(--lime-300);
 
   // On dark, lime is legible as an ink again — 13:1 — so the focus ring can
   // use the same value as the fill.
-  --color-focus: var(--lime-400);
+  --color-focus: var(--lime-300);
 
   color-scheme: dark;
 }
@@ -96,6 +103,6 @@
 //
 // Dark is kept, but only reachable by an explicit choice through the toggle.
 // To follow the OS again, restore the prefers-color-scheme block here.
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   @include dark-tokens;
 }

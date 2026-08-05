@@ -3,7 +3,6 @@ import { Geist_Mono } from 'next/font/google'
 import localFont from 'next/font/local'
 
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider'
-import { ThemeProvider, themeInitScript } from '@/components/providers/ThemeProvider'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
 
@@ -49,19 +48,13 @@ export const metadata: Metadata = {
  */
 export default function SiteLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Runs before paint so a stored dark theme never flashes white. */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <ThemeProvider>
-          <SmoothScrollProvider>
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-          </SmoothScrollProvider>
-        </ThemeProvider>
+        <SmoothScrollProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </SmoothScrollProvider>
       </body>
     </html>
   )

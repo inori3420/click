@@ -1,6 +1,5 @@
 import Link from 'next/link'
 
-import { ThemeToggle } from './ThemeToggle'
 import styles from './SiteFooter.module.scss'
 
 const COLUMNS = [
@@ -47,8 +46,6 @@ export function SiteFooter() {
 
       <div className={styles.bottom}>
         <p>© {new Date().getFullYear()} apto</p>
-        {/* The navbar design has no room for this, so the control lives here. */}
-        <ThemeToggle />
       </div>
     </footer>
   )
