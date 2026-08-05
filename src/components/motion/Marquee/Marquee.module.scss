@@ -1,0 +1,19 @@
+@use 'abstracts' as *;
+
+.marquee {
+  width: 100%;
+  // Cards run past both edges of the viewport, as in the design.
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
+.group {
+  display: flex;
+  gap: var(--marquee-gap, 1.5rem);
+  // Matches the track gap so the seam between the two copies is invisible.
+  padding-inline-end: var(--marquee-gap, 1.5rem);
+}

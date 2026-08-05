@@ -1,0 +1,81 @@
+@use 'abstracts' as *;
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 7vw, 5rem);
+  padding-block-start: clamp(3rem, 8vw, 6rem);
+  // No bottom padding: the card rows are meant to run off the fold.
+  overflow: hidden;
+}
+
+.inner {
+  // Aligned to the same 40px page margin the navbar uses, not the content
+  // container — the design hangs the headline off the left edge.
+  padding-inline: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.title {
+  // H2 from the design system — 48/58, tracking -0.4px. Measured off the mock:
+  // the frame is ~1440 wide, which puts the headline at 48px over a 58px line,
+  // not the 72px Title-1 step.
+  font-size: #{fluid(2rem, 3rem)};
+  line-height: 1.21;
+  letter-spacing: -0.0083em;
+  font-weight: 600;
+  // Two lines at desktop, as drawn.
+  max-width: 26ch;
+}
+
+.subtitle {
+  // Body-2: 16/24.
+  margin-block-start: 2.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  max-width: 48ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 2.5rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding-inline: 1.5rem;
+  border-radius: radius('md');
+  font-size: 1rem;
+  font-weight: 500;
+
+  @include roll-trigger;
+  @include focus-ring(3px);
+}
+
+.primary {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.secondary {
+  background-color: var(--stone-900);
+  color: var(--stone-50);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  // Shared by both marquee rows so the horizontal and vertical rhythm match.
+  --marquee-gap: 1.5rem;
+}
