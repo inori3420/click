@@ -18,6 +18,18 @@
   // Shows through while a video is still loading, so the card never flashes
   // the dark frame colour.
   background-color: var(--stone-300);
+
+  // Whatever lands here fills the frame. Targeted as a child rather than by
+  // class because the fallbacks come from other modules, whose class names are
+  // hashed and cannot be named from here.
+  //
+  // Without this the DemoStage fallback keeps its own 16/10 ratio, which is
+  // wider than this 10/7 box, and the leftover height shows as a grey strip
+  // along the bottom of every card.
+  > * {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .video,
