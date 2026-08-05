@@ -1,0 +1,41 @@
+@use 'abstracts' as *;
+@use 'reset';
+@use 'root';
+
+// The only global stylesheet. Everything else is a *.module.scss colocated
+// with its component — if a rule needs to be global, it belongs here and
+// should be justified in a comment.
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  @include type('base');
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+// Lenis needs these to take over scrolling. Sourced from lenis' own stylesheet
+// and inlined so we control the cascade instead of importing from node_modules.
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
