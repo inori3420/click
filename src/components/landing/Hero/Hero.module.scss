@@ -9,7 +9,7 @@
   // padding — otherwise the heading lands 7.5rem below the bar rather than
   // 7.5rem down the page. Tied to the token so it survives a taller header.
   padding-block-start: calc(7.5rem - var(--header-height));
-  // No bottom padding: the card rows are meant to run off the fold.
+  padding-block-end: 2.5rem;
   overflow: hidden;
 }
 
