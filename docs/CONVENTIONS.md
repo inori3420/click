@@ -1,5 +1,8 @@
 # Conventions
 
+This file is the rules. `docs/COMPONENTS.md` is the inventory — what already
+exists, what each component's API is, and which traps each one hides.
+
 ## Components
 
 **One folder per component**, holding the component, its stylesheet, and a

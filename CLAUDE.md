@@ -44,7 +44,9 @@ src/
   app/(site)/      Public site. Has its own root layout.
   app/(payload)/   Payload admin + REST/GraphQL. Generated — do not hand-edit.
   collections/     Payload schema.
-  components/      React components, colocated with their *.module.scss.
+  components/      One folder per component: the file, its *.module.scss, a barrel.
+                   Grouped by what a component knows — ui, motion, site, landing,
+                   vault, providers. See docs/COMPONENTS.md.
   fields/          Reusable Payload field definitions.
   hooks/           Payload collection hooks AND React hooks (distinguished by filename).
   lib/             Framework glue: gsap.ts, payload.ts.
@@ -75,6 +77,17 @@ generated; stale types compile fine and lie.
 in Server Components — not `fetch('/api/...')`. It runs in-process and still
 applies access control and hooks.
 
+**There is one button.** `src/components/ui/Button` — header, hero, and
+everything after. It picks `<Link>` or `<button>` from whether you passed `href`,
+and it wraps a plain string label in `RollingText` itself. Do not hand-roll a
+styled anchor, and do not pair `roll-trigger` with a bare label: the roll needs
+both the trigger _and_ a duplicated line, and half of it fails silently.
+
+**A parent stylesheet cannot name a child component's classes.** CSS Modules
+hashes them per file. Cross that boundary with a custom property (`--roll`,
+`--marquee-gap`), never a selector — a selector reaching into another module
+compiles to nothing at all, with no error.
+
 **Never call `gsap.registerPlugin` outside `src/lib/gsap.ts`.** Import `gsap`,
 `ScrollTrigger` etc. from that module so registration is guaranteed to have run.
 
@@ -90,5 +103,6 @@ ill.
 
 - `docs/ARCHITECTURE.md` — how the pieces fit, and why
 - `docs/CONTENT-MODEL.md` — the shape of a resource, and how to add one
+- `docs/COMPONENTS.md` — the component catalogue: what exists and how to use it
 - `docs/CONVENTIONS.md` — SCSS, GSAP and component conventions
 - `docs/ROADMAP.md` — what is built, what is next
