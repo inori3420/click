@@ -89,7 +89,7 @@ const MAGNETIC_STYLES = `.magnetic {
 }
 
 .magnetic:hover {
-  background: #a3e635;
+  background: #84cc16;
   color: #0c0a09;
 }
 

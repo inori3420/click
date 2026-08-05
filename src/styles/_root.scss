@@ -45,10 +45,10 @@
   // looks right but lands at 2.4:1, so it is not an option for real content.
   --color-text-faint: var(--stone-500);
 
-  // Lime is a *fill*, not an ink. As a background it is excellent — 13:1
-  // against stone-950 — but as text on a light page it collapses to 1.4:1.
-  // Hence two tokens: one for filled surfaces, one for lines and labels.
-  --color-accent: var(--lime-400);
+  // Lime is a *fill*, not an ink. As a background it is excellent — lime-500
+  // carries stone-950 text at 10:1 — but as text on a light page it collapses
+  // to 1.9:1. Hence two tokens: one for filled surfaces, one for lines.
+  --color-accent: var(--lime-500);
   --color-accent-contrast: var(--stone-950);
   // 4.8:1 on the light background. Never use --color-accent here.
   --color-focus: var(--lime-700);
@@ -79,6 +79,10 @@
   // 13.3:1 and 7.8:1 on the dark background.
   --color-text-muted: var(--stone-300);
   --color-text-faint: var(--stone-400);
+
+  // A step lighter than the light theme's lime-500, so the fill keeps its
+  // punch against a near-black page. Still 13:1 with stone-950 text.
+  --color-accent: var(--lime-400);
 
   // On dark, lime is legible as an ink again — 13:1 — so the focus ring can
   // use the same value as the fill.
