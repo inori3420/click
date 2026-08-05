@@ -4,7 +4,7 @@ import Link from 'next/link'
 import type { VaultResource } from '@/lib/resources'
 import type { Tag } from '@/payload-types'
 
-import { DemoStage } from './DemoStage'
+import { DemoStage } from '../DemoStage'
 import styles from './ResourceCard.module.scss'
 
 // Relationships come back as an id when depth is 0 and as a document when it

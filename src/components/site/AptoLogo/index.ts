@@ -1,0 +1,1 @@
+export { AptoLogo } from './AptoLogo'

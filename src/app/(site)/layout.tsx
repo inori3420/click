@@ -3,7 +3,6 @@ import { Geist_Mono } from 'next/font/google'
 import localFont from 'next/font/local'
 
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider'
-import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteHeader } from '@/components/site/SiteHeader'
 
 import '@/styles/globals.scss'
@@ -53,7 +52,6 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
         <SmoothScrollProvider>
           <SiteHeader />
           {children}
-          <SiteFooter />
         </SmoothScrollProvider>
       </body>
     </html>

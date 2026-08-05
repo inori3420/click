@@ -58,7 +58,7 @@
   --color-accent-contrast: var(--stone-950);
   // Never --color-accent here: lime-500 as a line on this background is
   // 1.9:1, well under the 3:1 a focus indicator needs. Lime-700 is 4.8:1.
-  --color-focus: var(--lime-700);
+  --color-focus: var(--lime-400);
   // Selection fill. Text over it reads at 13.9:1, but the fill itself is only
   // 1.2:1 against the page — a quiet highlight, legible but easy to miss.
   --color-selected: var(--stone-200);

@@ -2,12 +2,28 @@
 
 ## Components
 
-Colocate the component and its styles:
+**One folder per component**, holding the component, its stylesheet, and a
+barrel so import sites stay short:
 
 ```
-src/components/vault/ResourceCard.tsx
-src/components/vault/ResourceCard.module.scss
+src/components/vault/ResourceCard/
+  ResourceCard.tsx
+  ResourceCard.module.scss
+  index.ts          ← export { ResourceCard } from './ResourceCard'
 ```
+
+```tsx
+import { ResourceCard } from '@/components/vault/ResourceCard'
+```
+
+Anything else a component owns — a sub-component only it uses, a test, a hook
+too specific to live in `src/hooks` — goes in the same folder. The rule of
+thumb: if deleting the component would leave the file orphaned, the file
+belongs inside the component's folder.
+
+The file keeps the component's name rather than being called `index.tsx`.
+A dozen tabs all labelled `index` is a real cost, and the barrel gets that
+convenience back without it.
 
 Server Components by default. Add `'use client'` only when the file needs state,
 effects, or a browser API — which for this project usually means "it animates".
