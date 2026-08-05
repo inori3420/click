@@ -1,0 +1,18 @@
+@use 'abstracts' as *;
+
+.section {
+  padding-block: var(--section-gap);
+}
+
+.inner {
+  @include container(56rem);
+}
+
+.statement {
+  @include type('2xl');
+
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}

@@ -1,0 +1,94 @@
+@use 'abstracts' as *;
+
+.hero {
+  display: flex;
+  align-items: center;
+  // Fills the first screen minus the sticky header, without a hard 100dvh
+  // that would clip on short landscape viewports.
+  min-height: min(46rem, calc(100dvh - var(--header-height)));
+  padding-block: clamp(4rem, 10vw, 7rem);
+}
+
+.inner {
+  @include container(60rem);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.eyebrow {
+  color: var(--color-text-faint);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  @include type('4xl');
+
+  max-width: 15ch;
+  font-weight: 600;
+  // Not 1: SplitText's line mask clips to the line box, so a line-height of
+  // exactly 1 shears the descenders off `p`, `y` and `g`.
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+// SplitText writes this onto each generated line box. The padding widens the
+// mask enough to clear descenders; the negative margin takes the space back so
+// the lines still sit tight against each other.
+.line {
+  padding-block-end: 0.14em;
+  margin-block-end: -0.14em;
+  will-change: transform;
+}
+
+.subtitle {
+  @include type('lg');
+
+  max-width: 54ch;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+
+.primary,
+.secondary {
+  padding: 0.85rem 1.75rem;
+  border-radius: radius('full');
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+
+  @include focus-ring(3px);
+}
+
+.primary {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+
+  &:hover {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+}
+
+.secondary {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+
+  &:hover {
+    border-color: var(--color-text);
+  }
+}

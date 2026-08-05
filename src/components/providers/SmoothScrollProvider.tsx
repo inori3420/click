@@ -1,5 +1,6 @@
 'use client'
 
+import type Lenis from 'lenis'
 import { ReactLenis, type LenisRef } from 'lenis/react'
 import { useEffect, useRef } from 'react'
 
@@ -25,22 +26,40 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const reducedMotion = useReducedMotion()
 
   useEffect(() => {
-    const lenis = lenisRef.current?.lenis
-    if (!lenis) return
+    // Resolved per frame rather than once up front. Reading the ref at effect
+    // time and bailing when it is empty would silently disable scrolling for
+    // good — Lenis has `autoRaf` off, so if this loop never starts, nothing
+    // drives it.
+    let synced: Lenis | null = null
 
     const update = (time: number) => {
+      const lenis = lenisRef.current?.lenis
+      if (!lenis) return
+
+      if (synced !== lenis) {
+        synced?.off('scroll', ScrollTrigger.update)
+        // ScrollTrigger must recalculate on Lenis' event, not the native one:
+        // Lenis moves the page, so the native event reports a stale position.
+        lenis.on('scroll', ScrollTrigger.update)
+        synced = lenis
+      }
+
       // gsap.ticker reports seconds; Lenis expects milliseconds.
       lenis.raf(time * 1000)
     }
 
-    lenis.on('scroll', ScrollTrigger.update)
     gsap.ticker.add(update)
-    // Lag smoothing skips frames to "catch up" after a stall, which makes
-    // scroll position jump. Off while Lenis owns the loop.
+    // Lag smoothing skips ahead after a stall, which under smooth scroll reads
+    // as the page jumping. Off while Lenis owns the loop.
     gsap.ticker.lagSmoothing(0)
 
+    // Webfonts swap in after ScrollTrigger has already measured the page, and
+    // the reflow shifts every trigger below the swap. Without this, reveals
+    // fire at the wrong scroll positions on a cold load.
+    void document.fonts?.ready.then(() => ScrollTrigger.refresh())
+
     return () => {
-      lenis.off('scroll', ScrollTrigger.update)
+      synced?.off('scroll', ScrollTrigger.update)
       gsap.ticker.remove(update)
       gsap.ticker.lagSmoothing(500, 33)
     }

@@ -1,31 +1,29 @@
 @use 'abstracts' as *;
 
-.hero {
-  padding-block: clamp(4rem, 14vw, 9rem);
+.page {
+  padding-block: clamp(4rem, 12vw, 8rem);
 }
 
-.heroInner {
-  @include container(56rem);
+.inner {
+  @include container(48rem);
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .title {
-  @include type('4xl');
+  @include type('3xl');
 
-  max-width: 16ch;
   font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 }
 
-.subtitle {
+.body {
   @include type('lg');
 
-  max-width: 52ch;
+  max-width: 50ch;
   color: var(--color-text-muted);
 }
 
@@ -45,29 +43,4 @@
     background-color: var(--color-accent);
     color: var(--color-accent-contrast);
   }
-}
-
-.latest {
-  padding-block-end: var(--section-gap);
-}
-
-.latestInner {
-  @include container;
-
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.sectionTitle {
-  @include type('xl');
-
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.grid {
-  display: grid;
-  gap: 2rem 1.5rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
 }
