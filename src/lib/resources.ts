@@ -14,6 +14,15 @@ type ListOptions = {
   limit?: number
 }
 
+/** Published resources visible to the caller — the number the navbar badges. */
+export const countResources = async (): Promise<number> => {
+  const payload = await getPayloadClient()
+
+  const { totalDocs } = await payload.count({ collection: 'resources' })
+
+  return totalDocs
+}
+
 export const listCategories = async (): Promise<Category[]> => {
   const payload = await getPayloadClient()
 

@@ -17,7 +17,7 @@
   @include type('3xl');
 
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 
 .body {
@@ -30,17 +30,16 @@
 .cta {
   margin-block-start: 0.75rem;
   padding: 0.85rem 1.75rem;
-  border-radius: radius('full');
-  background-color: var(--color-text);
-  color: var(--color-bg);
+  border-radius: radius('sm');
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
   font-size: 0.9375rem;
   font-weight: 500;
   transition: background-color var(--duration-fast) var(--ease-out);
 
-  @include focus-ring(3px);
+  @include focus-ring;
 
   &:hover {
-    background-color: var(--color-accent);
-    color: var(--color-accent-contrast);
+    background-color: var(--lime-400);
   }
 }

@@ -1,13 +1,15 @@
 import Link from 'next/link'
 
+import { ThemeToggle } from './ThemeToggle'
 import styles from './SiteFooter.module.scss'
 
 const COLUMNS = [
   {
     heading: 'Product',
     links: [
-      { label: 'Vault', href: '/demo' },
-      { label: 'Plans', href: '/plans' },
+      { label: 'Collection', href: '/demo' },
+      { label: 'Plan', href: '/plans' },
+      { label: 'Join', href: '/join' },
     ],
   },
   {
@@ -44,7 +46,9 @@ export function SiteFooter() {
       </div>
 
       <div className={styles.bottom}>
-        <p>© {new Date().getFullYear()} Apto</p>
+        <p>© {new Date().getFullYear()} apto</p>
+        {/* The navbar design has no room for this, so the control lives here. */}
+        <ThemeToggle />
       </div>
     </footer>
   )

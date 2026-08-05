@@ -4,42 +4,130 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--color-border);
-  background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  background-color: color-mix(in srgb, var(--color-bg) 84%, transparent);
   backdrop-filter: blur(12px);
 }
 
 .inner {
-  @include container;
-
   display: flex;
   align-items: center;
-  gap: 2rem;
+  justify-content: space-between;
+  gap: 1.5rem;
   height: var(--header-height);
+  // The design sits the bar flush to a 40px page margin rather than the
+  // content container, so the wordmark and the Join button hug the edges.
+  padding-inline: 2.5rem;
 }
 
 .brand {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
 
   @include focus-ring;
 }
 
-.nav {
-  display: flex;
-  gap: 1.5rem;
-  margin-inline-end: auto;
+.logo {
+  display: block;
+  height: 1.5rem;
+  width: auto;
+  color: var(--color-text);
 }
 
-.link {
-  color: var(--color-text-muted);
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// --- Grouped links -------------------------------------------------------
+
+.pill {
+  display: flex;
+  align-items: center;
+  height: 2.375rem;
+  padding-inline: 0.25rem;
+  border-radius: radius('full');
+  background-color: var(--color-bg-subtle);
+}
+
+.pillLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 100%;
+  padding-inline: 1rem;
+  border-radius: radius('full');
   font-size: 0.9375rem;
+  color: var(--color-text);
   transition: color var(--duration-fast) var(--ease-out);
+
+  @include focus-ring(-2px);
+
+  &:hover {
+    color: var(--color-text-muted);
+  }
+}
+
+.badge {
+  // Rides above the baseline like a superscript, which is what keeps it
+  // reading as an annotation on the word rather than a second link.
+  align-self: flex-start;
+  margin-block-start: 0.4rem;
+  min-width: 1.125rem;
+  padding: 0.0625rem 0.25rem;
+  border-radius: radius('full');
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+// --- Account -------------------------------------------------------------
+
+.account {
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: radius('full');
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--ease-out);
 
   @include focus-ring;
 
   &:hover {
-    color: var(--color-text);
+    background-color: var(--color-border);
+  }
+}
+
+.icon {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+// --- Join ----------------------------------------------------------------
+
+.join {
+  display: inline-flex;
+  align-items: center;
+  height: 2.375rem;
+  padding-inline: 1.125rem;
+  // Square against the two pills beside it — the contrast in shape is what
+  // makes it read as the primary action.
+  border-radius: radius('sm');
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  @include focus-ring;
+
+  &:hover {
+    background-color: var(--lime-400);
   }
 }
