@@ -56,8 +56,11 @@
   // to 1.9:1. Hence two tokens: one for filled surfaces, one for lines.
   --color-accent: var(--lime-300);
   --color-accent-contrast: var(--stone-950);
-  // 4.8:1 on the light background. Never use --color-accent here.
-  --color-focus: var(--lime-500);
+  // Never --color-accent here: lime-500 as a line on this background is
+  // 1.9:1, well under the 3:1 a focus indicator needs. Lime-700 is 4.8:1.
+  --color-focus: var(--lime-700);
+  // Selection fill. Stone-950 text over it reads at 7.8:1.
+  --color-selected: var(--stone-400);
 
   // --- Layout ---
   --container-max: 90rem;
@@ -74,35 +77,4 @@
   --ease-in-out: #{ease("in-out")};
 
   color-scheme: light;
-}
-
-@mixin dark-tokens {
-  --color-bg: var(--stone-950);
-  --color-bg-subtle: var(--stone-900);
-  --color-surface: var(--stone-900);
-  --color-border: var(--stone-800);
-  --color-text: var(--stone-100);
-  --color-selected: var(--stone-400);
-  // 13.3:1 and 7.8:1 on the dark background.
-  --color-text-muted: var(--stone-300);
-  --color-text-faint: var(--stone-400);
-
-  // A step lighter than the light theme's lime-500, so the fill keeps its
-  // punch against a near-black page. Still 13:1 with stone-950 text.
-  --color-accent: var(--lime-300);
-
-  // On dark, lime is legible as an ink again — 13:1 — so the focus ring can
-  // use the same value as the fill.
-  --color-focus: var(--lime-300);
-
-  color-scheme: dark;
-}
-
-// Light is the design, so it is the default regardless of the OS preference —
-// a visitor whose system is dark still lands on the light site.
-//
-// Dark is kept, but only reachable by an explicit choice through the toggle.
-// To follow the OS again, restore the prefers-color-scheme block here.
-:root[data-theme="dark"] {
-  @include dark-tokens;
 }

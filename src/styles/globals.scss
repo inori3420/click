@@ -24,7 +24,9 @@ samp {
 
 ::selection {
   background-color: var(--color-selected);
-  color: var(--color-accent-contrast);
+  // Not --color-accent-contrast: that token means "text that sits on the
+  // accent fill", and this fill is stone. Reads at 7.0:1.
+  color: var(--color-text);
 }
 
 // Lenis needs these to take over scrolling. Sourced from lenis' own stylesheet
