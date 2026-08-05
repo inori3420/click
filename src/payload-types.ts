@@ -167,9 +167,9 @@ export interface Resource {
   category: number | Category;
   tags?: (number | Tag)[] | null;
   /**
-   * Vault card image. 1440x900 works best.
+   * Optional. When empty the card renders the live demo instead, which is usually better for small components.
    */
-  thumbnail: number | Media;
+  thumbnail?: (number | null) | Media;
   /**
    * Optional silent loop played on card hover.
    */

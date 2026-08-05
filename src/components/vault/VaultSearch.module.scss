@@ -1,0 +1,57 @@
+@use 'abstracts' as *;
+
+.wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: opacity var(--duration-fast) var(--ease-out);
+
+  &[data-pending='true'] {
+    opacity: 0.6;
+  }
+}
+
+.label {
+  @include visually-hidden;
+}
+
+.input {
+  width: min(100%, 16rem);
+  padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: radius('sm');
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  transition: border-color var(--duration-fast) var(--ease-out);
+
+  &::placeholder {
+    color: var(--color-text-faint);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-focus);
+  }
+
+  // Safari draws its own clear button that collides with the kbd hint.
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+.kbd {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: radius('sm');
+  color: var(--color-text-faint);
+  font-family: inherit;
+  font-size: 0.6875rem;
+  pointer-events: none;
+}

@@ -1,0 +1,27 @@
+@use 'abstracts' as *;
+
+.stage {
+  display: grid;
+  place-items: center;
+  // Osmo's cards are 1440x900. Matching the ratio keeps the grid even whether
+  // a resource renders a live demo or a thumbnail.
+  aspect-ratio: 16 / 10;
+  padding: 1.5rem;
+  background-color: var(--color-bg-subtle);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--color-border) 1px, transparent 0);
+  background-size: 22px 22px;
+  overflow: hidden;
+}
+
+.full {
+  aspect-ratio: 16 / 9;
+  padding: clamp(2rem, 8vw, 6rem);
+  border-radius: radius('lg');
+  border: 1px solid var(--color-border);
+}
+
+.empty {
+  color: var(--color-text-faint);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,55 @@
+@use 'abstracts' as *;
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  overflow: hidden;
+  border: 1px solid var(--color-text);
+  border-radius: radius('full');
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  isolation: isolate;
+
+  @include focus-ring(4px);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-text);
+  transform-origin: bottom center;
+  // GSAP sets the real value; this is the pre-hydration resting state.
+  transform: scaleY(0);
+}
+
+.labels {
+  position: relative;
+  display: grid;
+  // Both lines occupy the same cell, so the box never resizes mid-animation.
+  place-items: center;
+  overflow: hidden;
+  // Room for descenders — otherwise `g` and `y` clip against the mask.
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+
+.line {
+  grid-area: 1 / 1;
+  display: flex;
+  white-space: pre;
+
+  span {
+    display: inline-block;
+  }
+
+  &[data-swap='in'] {
+    color: var(--color-bg);
+    transform: translateY(110%);
+  }
+}

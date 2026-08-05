@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider'
 import { ThemeProvider, themeInitScript } from '@/components/providers/ThemeProvider'
+import { SiteHeader } from '@/components/site/SiteHeader'
 
 import '@/styles/globals.scss'
 
@@ -36,7 +37,10 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
       </head>
       <body>
         <ThemeProvider>
-          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <SmoothScrollProvider>
+            <SiteHeader />
+            {children}
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

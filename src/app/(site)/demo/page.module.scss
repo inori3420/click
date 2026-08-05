@@ -1,0 +1,54 @@
+@use 'abstracts' as *;
+
+.page {
+  padding-block: 2.5rem 6rem;
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  gap: 2.5rem;
+
+  @include from('lg') {
+    grid-template-columns: 14rem 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.content {
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-block-end: 2rem;
+}
+
+.title {
+  @include type('2xl');
+
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.count {
+  color: var(--color-text-faint);
+  font-size: 0.875rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.empty {
+  padding-block: 4rem;
+  color: var(--color-text-muted);
+}

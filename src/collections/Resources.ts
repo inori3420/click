@@ -105,9 +105,9 @@ export const Resources: CollectionConfig = {
               name: 'thumbnail',
               type: 'upload',
               relationTo: 'media',
-              required: true,
               admin: {
-                description: 'Vault card image. 1440x900 works best.',
+                description:
+                  'Optional. When empty the card renders the live demo instead, which is usually better for small components.',
               },
             },
             {

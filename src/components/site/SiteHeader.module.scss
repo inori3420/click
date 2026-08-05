@@ -1,0 +1,45 @@
+@use 'abstracts' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+  background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.inner {
+  @include container;
+
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: var(--header-height);
+}
+
+.brand {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+
+  @include focus-ring;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-inline-end: auto;
+}
+
+.link {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  transition: color var(--duration-fast) var(--ease-out);
+
+  @include focus-ring;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}

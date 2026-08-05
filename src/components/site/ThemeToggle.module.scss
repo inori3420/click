@@ -1,0 +1,62 @@
+@use 'abstracts' as *;
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: radius('full');
+  color: var(--color-text-muted);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+
+  @include focus-ring;
+
+  &:hover {
+    color: var(--color-text);
+    background-color: var(--color-bg-subtle);
+  }
+}
+
+.sun,
+.rays,
+.moon {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.sun {
+  fill: none;
+}
+
+// Only one glyph is ever visible; which one depends on the resolved theme.
+.moon {
+  display: none;
+}
+
+:global(:root[data-theme='dark']) {
+  .sun,
+  .rays {
+    display: none;
+  }
+
+  .moon {
+    display: block;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) {
+    .sun,
+    .rays {
+      display: none;
+    }
+
+    .moon {
+      display: block;
+    }
+  }
+}

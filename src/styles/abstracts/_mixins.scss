@@ -16,14 +16,44 @@
   }
 }
 
-/// Fluid value between two breakpoints, without a media query.
-@function fluid($min, $max, $from: 'sm', $to: 'xl') {
-  $from-px: math.div(breakpoint($from), 1px);
-  $to-px: math.div(breakpoint($to), 1px);
-  $slope: math.div($max - $min, $to-px - $from-px);
-  $intercept: $min - $slope * $from-px;
+/// Root font size assumed when converting rem to px. Only affects where the
+/// interpolation lands between the two clamp bounds, never the bounds
+/// themselves — so a user with a larger default still gets $min..$max in rem.
+$root-font-size: 16px;
 
-  @return clamp(#{$min}, #{$intercept} + #{$slope * 100}vw, #{$max});
+@function _to-px($value) {
+  @if math.is-unitless($value) {
+    @return $value;
+  }
+  @if math.compatible($value, 1px) {
+    @return math.div($value, 1px);
+  }
+  @if math.unit($value) == 'rem' {
+    @return math.div($value, 1rem) * math.div($root-font-size, 1px);
+  }
+
+  @error 'fluid() needs px or rem, got `#{$value}`.';
+}
+
+/// Fluid value between two breakpoints, without a media query.
+///
+/// The slope must be computed entirely in px: `vw` is a length, so mixing a
+/// rem numerator with a px denominator yields a nonsense `remvw` unit that the
+/// browser silently discards — leaving the value pinned to $min.
+@function fluid($min, $max, $from: 'sm', $to: 'xl') {
+  $min-px: _to-px($min);
+  $max-px: _to-px($max);
+  $from-px: _to-px(breakpoint($from));
+  $to-px: _to-px(breakpoint($to));
+
+  $slope: math.div($max-px - $min-px, $to-px - $from-px);
+  $intercept-px: $min-px - $slope * $from-px;
+
+  @return clamp(
+    #{$min},
+    #{math.div($intercept-px, math.div($root-font-size, 1px))}rem + #{$slope * 100}vw,
+    #{$max}
+  );
 }
 
 /// Apply a step from the fluid type scale.
