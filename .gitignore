@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Full General Sans download. Only the variable woff2 is used, and it lives in
+# src/fonts where next/font can fingerprint it. Keeping the rest out of the
+# repo also keeps 3.4 MB of desktop OTFs from being served out of /public.
+/public/fonts/GeneralSans_Complete/

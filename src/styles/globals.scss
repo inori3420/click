@@ -9,7 +9,9 @@
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  // next/font already bakes a metric-matched fallback into these variables —
+  // appending another stack here would only add dead entries after it.
+  font-family: var(--font-sans);
   @include type('base');
 }
 
@@ -17,7 +19,7 @@ code,
 kbd,
 pre,
 samp {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-mono);
 }
 
 ::selection {
