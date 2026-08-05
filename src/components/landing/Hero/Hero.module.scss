@@ -17,6 +17,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
+
+  // One measure for the heading and the paragraph. Expressed once here rather
+  // than per element: they were both using `ch`, which resolves against each
+  // element's own font size, so 26ch at 48px and 48ch at 16px silently came out
+  // 745px and 447px.
+  --hero-measure: 34rem;
 }
 
 .title {
@@ -27,8 +33,9 @@
   line-height: 1.21;
   letter-spacing: -0.0083em;
   font-weight: 500;
-  // Two lines at desktop, as drawn.
-  max-width: 26ch;
+  // Two lines at desktop, as drawn. `text-wrap: balance` from the reset then
+  // evens them out within this measure.
+  max-width: var(--hero-measure);
 }
 
 .subtitle {
@@ -37,7 +44,7 @@
   font-size: 1rem;
   line-height: 1.5;
   color: var(--color-text-muted);
-  max-width: 48ch;
+  max-width: var(--hero-measure);
 }
 
 .actions {
