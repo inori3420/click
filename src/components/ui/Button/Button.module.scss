@@ -15,16 +15,29 @@
 
 // --- Sizes ---------------------------------------------------------------
 
+// Both sizes drop to a 14px label on mobile and take back their desktop
+// padding at md. The height does not move — it is the touch target, and 40px
+// is already the floor.
 .sm {
   height: 2.375rem;
-  padding-inline: 1.125rem;
-  font-size: 0.9375rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+
+  @include from('md') {
+    padding-inline: 1.125rem;
+    font-size: 0.9375rem;
+  }
 }
 
 .md {
   height: 2.5rem;
-  padding-inline: 1.5rem;
-  font-size: 1rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+
+  @include from('md') {
+    padding-inline: 1.5rem;
+    font-size: 1rem;
+  }
 }
 
 // --- Variants ------------------------------------------------------------
