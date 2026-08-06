@@ -60,6 +60,14 @@ Rules:
   `_root.scss` exist so the semantic layer has something to point at. A
   component that reaches past the semantic names is the one that will have to
   be rewritten when dark mode lands.
+- **Two layout tokens are shared across components and must not be re-typed as
+  literals.** `--page-gutter` (1rem → 2.5rem at `md`) is the page margin the
+  header and the hero both hang off — the design puts the wordmark and the
+  headline on the same line, and two private copies of that number drift apart
+  the first time one is tuned. `--header-height` (4.75rem → 5.5rem at `md`) is
+  read by the Hero to keep its 7.5rem measured from the top of the _page_ rather
+  than from the bottom of the bar. Both are responsive, so a component that
+  hardcodes either is wrong at one of the two sizes.
 - **Never nest more than two levels.** Modules already scope class names, so
   nesting buys nothing but specificity problems.
 - **No global class names outside `styles/globals.scss`,** and anything added

@@ -46,6 +46,16 @@ The one button. There should never be a second.
 | `variant` | `primary` \| `secondary`   | `primary` |
 | `size`    | `sm` (38px) \| `md` (40px) | `md`      |
 
+Both sizes are smaller on a phone and take their desktop values back at `md`:
+
+| Size | Mobile              | From `md`               |
+| ---- | ------------------- | ----------------------- |
+| `sm` | 14px / 1rem padding | 15px / 1.125rem padding |
+| `md` | 14px / 1rem padding | 16px / 1.5rem padding   |
+
+**The height does not move.** 38/40px is the touch target and already at the
+floor; a mobile button gets narrower, never shorter.
+
 Two things it does on your behalf:
 
 - **`href` picks the element.** A control that navigates is an anchor, one that
@@ -137,6 +147,25 @@ in a panel behind one round toggle. Same data, same order — it reads the
 The panel hangs off the toggle (`position: absolute` on a `relative` wrapper),
 not off the header, so it stays glued to the button at any bar height.
 
+**The panel swings in on a quarter turn, `rotate: -90 → 0`,** around a
+`transform-origin: top right` pinned to the toggle's corner. No offset and no
+scale ride along with it: with the origin held at that corner, −90deg already
+parks the whole panel off the right edge, and anything layered on top only
+muddies where it came from.
+
+The sign is the whole direction. **Negative swings it out to the right; `+90`
+stands it up above the bar and reads as dropping from the top** — which is the
+direction this was deliberately moved away from. Flipping that one character is
+the entire difference.
+
+One consequence that lives in a different file: mid-swing the panel sticks out
+past the right edge — from x=359 to x=631 on a 375px screen. Lenis only clips
+while it is stopped, and the close tween runs for 0.35s _after_ `lenis.start()`,
+which is a wide enough window for a horizontal scrollbar to appear. `body`
+therefore carries `overflow-x: clip` permanently in `styles/globals.scss`.
+`clip` and not `hidden`: `hidden` would make `body` a scroll container and break
+the sticky header.
+
 **The backdrop has to be a portal, and this is not a style choice.**
 `HeaderReveal` translates the bar, and a transformed ancestor becomes the
 containing block for `position: fixed` descendants — a scrim rendered in place
@@ -146,8 +175,8 @@ portalled to `document.body` at `z-index: 9`, one below the header.
 Scroll is locked with `lenis.stop()`, not `overflow: hidden`. Lenis translates
 the page rather than scrolling it, so the CSS route does nothing.
 
-Under reduced motion the swing and the scale are dropped and only the fade
-remains — the panel still appears, it just does not fly.
+Under reduced motion the rotation is dropped and only a 0.12s fade remains — the
+panel still appears, it just does not swing.
 
 `useIsClient` is a `useSyncExternalStore` rather than the usual mounted flag,
 because writing state from an effect renders once without the portal and then
@@ -207,6 +236,24 @@ Spacing is fixed by the design and should not be nudged casually:
 | Paragraph → button group | `2rem`                   |
 | Buttons → card rows      | `clamp(3rem, 7vw, 5rem)` |
 | Card rows → section end  | `2.5rem`                 |
+
+Type has two steps, both in `rem`:
+
+| Element      | Mobile               | From `md` |
+| ------------ | -------------------- | --------- |
+| Heading      | `2rem`               | `3rem`    |
+| Paragraph    | `0.875rem`           | `1rem`    |
+| Button label | `0.875rem` / **500** | `1rem`    |
+
+The heading needs no breakpoint of its own — `fluid(2rem, 3rem)` already pins to
+its lower bound below `sm`, so it is 32px on a phone by construction.
+
+**The button pair is one row on mobile (`flex-wrap: nowrap`), and it only just
+fits.** At the mobile label size the two come to 327px of the 343px available:
+16px of headroom, all of it. The first label is generated from the live resource
+count, so a three-digit count consumes the lot exactly — 343 of 343. At four
+digits it wraps. When that day comes the fix is **shorter copy in the CMS**, not
+less padding; a 14px label inside 12px of padding stops reading as a button.
 
 The top padding is written `calc(7.5rem - var(--header-height))`. The sticky
 header sits in flow above the section, so its height comes off the padding —
