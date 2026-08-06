@@ -108,32 +108,25 @@ export function MobileMenu({ links, cta, resourceCount }: MobileMenuProps) {
 
           gsap.to(scrimEl, { autoAlpha: open ? 1 : 0, duration: 0.3 })
 
-          // In from the right, not down from the top: the panel travels
-          // sideways and only the rotation is left to suggest the hinge at the
-          // toggle's corner. `y` stays at 0 in both directions — a vertical
-          // component is what made it read as dropping.
+          // A quarter turn around the corner pinned to the toggle. No offset
+          // and no scale: with the origin held at top right, -90deg already
+          // parks the whole panel off the right edge, and anything else added
+          // on top only muddies where it is coming from.
+          //
+          // The sign matters. Negative swings it out to the right; +90 would
+          // stand it up above the bar and read as dropping from the top, which
+          // is the direction this was moved away from.
           if (open) {
             gsap.fromTo(
               panelEl,
-              { autoAlpha: 0, rotate: 10, scale: 0.94, x: 64, y: 0 },
-              {
-                autoAlpha: 1,
-                rotate: 0,
-                scale: 1,
-                x: 0,
-                y: 0,
-                duration: 0.55,
-                ease: EASE.out,
-              },
+              { autoAlpha: 0, rotate: -90 },
+              { autoAlpha: 1, rotate: 0, duration: 0.6, ease: EASE.out },
             )
           } else {
             gsap.to(panelEl, {
               autoAlpha: 0,
-              rotate: 8,
-              scale: 0.96,
-              x: 48,
-              y: 0,
-              duration: 0.3,
+              rotate: -90,
+              duration: 0.35,
               ease: EASE.inOut,
             })
           }
