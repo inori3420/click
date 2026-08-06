@@ -15,9 +15,9 @@
   justify-content: space-between;
   gap: 1.5rem;
   height: var(--header-height);
-  // The design sits the bar flush to a 40px page margin rather than the
-  // content container, so the wordmark and the Join button hug the edges.
-  padding-inline: 2.5rem;
+  // The design sits the bar flush to the page margin rather than the content
+  // container, so the wordmark and the Join button hug the edges.
+  padding-inline: var(--page-gutter);
 }
 
 .brand {
@@ -35,9 +35,14 @@
 }
 
 .actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  // Below md the whole group moves into MobileMenu's panel.
+  display: none;
+
+  @include from('md') {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
 }
 
 // --- Grouped links -------------------------------------------------------

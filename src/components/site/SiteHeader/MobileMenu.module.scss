@@ -1,0 +1,140 @@
+@use 'abstracts' as *;
+
+.menu {
+  // The panel hangs off this, not off the header, so it stays aligned with the
+  // button it came from whatever the bar's height is.
+  position: relative;
+
+  @include from('md') {
+    display: none;
+  }
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: radius('full');
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+
+  @include focus-ring;
+}
+
+.bars {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+// --- Panel ---------------------------------------------------------------
+
+.panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  // Aligned to the toggle's right edge, which is what makes it read as coming
+  // out of the button rather than out of the corner of the screen.
+  right: 0;
+  z-index: 1;
+
+  width: min(17rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border-radius: radius('3xl');
+  background-color: var(--color-surface);
+
+  // The swing comes out of the corner nearest the button.
+  transform-origin: top right;
+
+  // GSAP takes over on the first tween. Until then the panel must not be
+  // visible or clickable, and `visibility` is what autoAlpha animates.
+  visibility: hidden;
+  opacity: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+
+  @include focus-ring(-2px);
+
+  // No rule under the last row: the divider separates links from each other,
+  // and one below the group would read as a line above the buttons instead.
+  li:not(:last-child) & {
+    border-block-end: 1px solid var(--color-border);
+  }
+}
+
+.badge {
+  // Rides above the baseline like a superscript, matching the desktop bar.
+  margin-block-start: 0.15rem;
+  min-width: 1.125rem;
+  padding: 0.0625rem 0.25rem;
+  border-radius: radius('full');
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+// --- Account and call to action ------------------------------------------
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 1.25rem;
+}
+
+.account {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: radius('full');
+  background-color: var(--color-inverse-surface);
+  color: var(--color-inverse-text);
+
+  @include focus-ring;
+}
+
+.icon {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.join {
+  // Takes the rest of the row. Height is left to the Button's own size so the
+  // two stylesheets are not fighting over the same property.
+  flex: 1;
+}
+
+// --- Backdrop ------------------------------------------------------------
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  // Under the header (z-index 10) so the panel and the toggle stay above it.
+  z-index: 9;
+  background-color: var(--color-scrim);
+  backdrop-filter: blur(6px);
+
+  visibility: hidden;
+  opacity: 0;
+}

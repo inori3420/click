@@ -128,6 +128,31 @@ The account button is not in the CMS either. It is a fixed part of the auth flow
 with an icon rather than a label, and making it editable would let someone
 delete the only way into an account.
 
+### `MobileMenu`
+
+Below `md` the pill, the account button and the CTA leave the bar and reappear
+in a panel behind one round toggle. Same data, same order — it reads the
+`navigation` global through props rather than querying again.
+
+The panel hangs off the toggle (`position: absolute` on a `relative` wrapper),
+not off the header, so it stays glued to the button at any bar height.
+
+**The backdrop has to be a portal, and this is not a style choice.**
+`HeaderReveal` translates the bar, and a transformed ancestor becomes the
+containing block for `position: fixed` descendants — a scrim rendered in place
+would come out exactly the size of the header instead of the viewport. It is
+portalled to `document.body` at `z-index: 9`, one below the header.
+
+Scroll is locked with `lenis.stop()`, not `overflow: hidden`. Lenis translates
+the page rather than scrolling it, so the CSS route does nothing.
+
+Under reduced motion the swing and the scale are dropped and only the fade
+remains — the panel still appears, it just does not fly.
+
+`useIsClient` is a `useSyncExternalStore` rather than the usual mounted flag,
+because writing state from an effect renders once without the portal and then
+again with it.
+
 `HeaderReveal` slides the bar out on the way down the page and brings it back on
 the way up. It only acts on a _change_ of direction — reacting every scroll
 frame restarts the tween and it never settles — and it stays put until the page

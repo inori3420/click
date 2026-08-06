@@ -14,9 +14,9 @@
 }
 
 .inner {
-  // Aligned to the same 40px page margin the navbar uses, not the content
-  // container — the design hangs the headline off the left edge.
-  padding-inline: 2.5rem;
+  // Aligned to the same page margin the navbar uses, not the content container
+  // — the design hangs the headline off the left edge, level with the wordmark.
+  padding-inline: var(--page-gutter);
   display: flex;
   flex-direction: column;
   align-items: flex-start;

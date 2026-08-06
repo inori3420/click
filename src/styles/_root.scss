@@ -76,12 +76,32 @@
   // Selection fill. Text over it reads at 13.9:1, but the fill itself is only
   // 1.2:1 against the page — a quiet highlight, legible but easy to miss.
   --color-selected: var(--stone-200);
+  // Dims the page behind an overlay. Deliberately light: it sits on top of a
+  // blur, and the two together are already enough to push the page back.
+  --color-scrim: rgb(28 25 23 / 18%);
 
   // --- Layout ---
   --container-max: 90rem;
   --gutter: #{fluid(1.25rem, 2.5rem)};
   --section-gap: #{fluid(4rem, 8rem)};
-  --header-height: 5.5rem;
+  // The page margin the header and the hero both hang off. One token because
+  // they have to agree: the wordmark and the headline sit on the same line in
+  // the design, and two separate copies of the number drift apart the first
+  // time one of them is tuned.
+  --page-gutter: 1rem;
+
+  @include from('md') {
+    --page-gutter: 2.5rem;
+  }
+
+  // The bar is shorter on a phone, where vertical space is the scarce one.
+  // The Hero reads this to keep its 7.5rem from the top of the page, so the
+  // two stay in step without either knowing the other's number.
+  --header-height: 4.75rem;
+
+  @include from('md') {
+    --header-height: 5.5rem;
+  }
 
   // --- Motion ---
   // Durations are read by both CSS and GSAP so a single change retunes the app.

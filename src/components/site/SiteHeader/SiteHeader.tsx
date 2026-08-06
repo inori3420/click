@@ -6,7 +6,9 @@ import { getNavigation } from '@/lib/pages'
 import { countResources } from '@/lib/resources'
 
 import { AptoLogo } from '../AptoLogo'
+import { AccountIcon } from './AccountIcon'
 import { HeaderReveal } from './HeaderReveal'
+import { MobileMenu } from './MobileMenu'
 import styles from './SiteHeader.module.scss'
 
 /**
@@ -44,7 +46,7 @@ export async function SiteHeader() {
           )}
 
           <Link href="/login" className={styles.account} aria-label="Account">
-            <AccountIcon />
+            <AccountIcon className={styles.icon} />
           </Link>
 
           {cta?.label && cta.href && (
@@ -53,17 +55,9 @@ export async function SiteHeader() {
             </Button>
           )}
         </div>
+
+        <MobileMenu links={links} cta={cta} resourceCount={resourceCount} />
       </div>
     </HeaderReveal>
-  )
-}
-
-function AccountIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" className={styles.icon}>
-      <circle cx="12" cy="12" r="9.25" />
-      <circle cx="12" cy="9.75" r="3" />
-      <path d="M5.9 19.4a6.6 6.6 0 0 1 12.2 0" />
-    </svg>
   )
 }
