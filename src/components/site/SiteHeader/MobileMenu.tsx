@@ -108,10 +108,14 @@ export function MobileMenu({ links, cta, resourceCount }: MobileMenuProps) {
 
           gsap.to(scrimEl, { autoAlpha: open ? 1 : 0, duration: 0.3 })
 
+          // In from the right, not down from the top: the panel travels
+          // sideways and only the rotation is left to suggest the hinge at the
+          // toggle's corner. `y` stays at 0 in both directions — a vertical
+          // component is what made it read as dropping.
           if (open) {
             gsap.fromTo(
               panelEl,
-              { autoAlpha: 0, rotate: 16, scale: 0.92, x: 28, y: -20 },
+              { autoAlpha: 0, rotate: 10, scale: 0.94, x: 64, y: 0 },
               {
                 autoAlpha: 1,
                 rotate: 0,
@@ -125,10 +129,10 @@ export function MobileMenu({ links, cta, resourceCount }: MobileMenuProps) {
           } else {
             gsap.to(panelEl, {
               autoAlpha: 0,
-              rotate: 12,
-              scale: 0.94,
-              x: 20,
-              y: -14,
+              rotate: 8,
+              scale: 0.96,
+              x: 48,
+              y: 0,
               duration: 0.3,
               ease: EASE.inOut,
             })
