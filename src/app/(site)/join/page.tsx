@@ -1,14 +1,9 @@
-import type { Metadata } from 'next'
+import { pageMetadata, renderPage } from '@/lib/renderPage'
 
-import { ComingSoon } from '@/components/site/ComingSoon'
+export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = { title: 'Join' }
+export const generateMetadata = () => pageMetadata('join')
 
 export default function JoinPage() {
-  return (
-    <ComingSoon
-      title="Join apto"
-      body="Membership opens once billing is wired up. Until then the free resources are open to everyone."
-    />
-  )
+  return renderPage('join')
 }

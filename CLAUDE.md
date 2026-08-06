@@ -43,7 +43,9 @@ src/
   access/          Access-control predicates. The ONLY place permission logic lives.
   app/(site)/      Public site. Has its own root layout.
   app/(payload)/   Payload admin + REST/GraphQL. Generated — do not hand-edit.
+  blocks/          Page section schemas. One file per section type.
   collections/     Payload schema.
+  globals/         Payload schema for the one-of-a-kind: the header.
   components/      One folder per component: the file, its *.module.scss, a barrel.
                    Grouped by what a component knows — ui, motion, site, landing,
                    vault, providers. See docs/COMPONENTS.md.
@@ -76,6 +78,12 @@ generated; stale types compile fine and lie.
 **Query with the Local API** (`getPayloadClient()` from `src/lib/payload.ts`)
 in Server Components — not `fetch('/api/...')`. It runs in-process and still
 applies access control and hooks.
+
+**Page copy lives in the CMS, not in JSX.** `/`, `/join`, `/plans` and `/login`
+render a stack of blocks from the `pages` collection, matched on slug; the header
+reads the `navigation` global. Do not type user-facing copy into a component —
+add a field. Routes are still code: a page document does not create a URL, and a
+route whose document is missing 404s on purpose.
 
 **There is one button.** `src/components/ui/Button` — header, hero, and
 everything after. It picks `<Link>` or `<button>` from whether you passed `href`,

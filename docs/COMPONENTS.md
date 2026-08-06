@@ -13,8 +13,8 @@ imports are `@/components/<group>/<Name>`.
 | ------------ | ----------------------------------------------------------------- |
 | `ui/`        | Generic controls. No knowledge of resources, tiers or the CMS.    |
 | `motion/`    | Reusable animation primitives. Take children, style nothing else. |
-| `site/`      | Chrome that appears across pages — header, logo, placeholders.    |
-| `landing/`   | Sections of the homepage. One folder per section.                 |
+| `site/`      | Chrome that appears across pages — header, logo.                  |
+| `landing/`   | Page sections. One folder per block type, plus the renderer.      |
 | `vault/`     | Anything that renders a resource.                                 |
 | `providers/` | Client-side context wrappers mounted once in the root layout.     |
 
@@ -118,10 +118,15 @@ with no pause control is exactly what that setting asks us to drop.
 
 The navbar: wordmark, a grouped pill of links, a round account button, Join.
 
-`SiteHeader` is an async Server Component — it reads the live published-resource
-count for the badge, which is the one number on the bar that would quietly go
-stale. `HeaderReveal` is the `'use client'` half, split out for exactly that
-reason: an async component cannot hold browser effects.
+`SiteHeader` is an async Server Component — it reads the `navigation` global for
+the links and the CTA, and the live published-resource count for the badge. The
+count is not editable on purpose: it is the one number on the bar that would go
+stale the moment a resource is published. `HeaderReveal` is the `'use client'`
+half, split out because an async component cannot hold browser effects.
+
+The account button is not in the CMS either. It is a fixed part of the auth flow
+with an icon rather than a label, and making it editable would let someone
+delete the only way into an account.
 
 `HeaderReveal` slides the bar out on the way down the page and brings it back on
 the way up. It only acts on a _change_ of direction — reacting every scroll
@@ -139,21 +144,34 @@ dark content at the left edge will swallow it.
 The wordmark, filled with `currentColor` rather than its exported `#1E1E1E`, so
 it inverts with the theme instead of vanishing.
 
-### `ComingSoon`
-
-Placeholder for routes the navbar links to but that depend on member auth and
-billing. Better than a 404, and deliberately carries no invented prices.
-
 ---
 
 ## `landing/`
 
-One folder per section. `Hero` is the only one built.
+One folder per block type, plus the renderer that maps between them. Every
+component here takes a single `block` prop — its slice of the page document —
+and holds no copy of its own.
+
+### `PageBlocks`
+
+The only place block types are mapped to components:
+
+```tsx
+<PageBlocks layout={page.layout} />
+```
+
+Its switch is exhaustive. Adding a block to `src/blocks` without adding it here
+fails `npm run typecheck` rather than rendering an invisible gap that nobody
+notices until an editor asks where their section went.
 
 ### `Hero`
 
-Headline, paragraph, two buttons, then two counter-rotating marquees of
-`ResourceTile`s.
+Headline, paragraph, buttons, then two counter-rotating marquees of
+`ResourceTile`s. Copy comes from the block; the cards come from the catalogue.
+
+The resource query is skipped entirely when `showcase` is off and no button
+label contains `{count}` — a hero used as a plain page header should not pay for
+a database round trip it does not render.
 
 Spacing is fixed by the design and should not be nudged casually:
 
@@ -176,6 +194,15 @@ and 48ch at 16px came out 745px and 447px, and looked like a bug because it was.
 
 `fillRow()` repeats the catalogue until a row is wide enough to loop, and the
 bottom row is rotated by one so the two tracks are not in phase.
+
+### `Message`
+
+A heading, a paragraph and one optional button. What `/join`, `/plans` and
+`/login` are made of.
+
+It was `site/ComingSoon` until the copy moved into the CMS. The rename is the
+point: nothing about the component says "coming soon" any more, because whether
+a page says that is now an editorial decision rather than a hard-coded one.
 
 ---
 

@@ -241,6 +241,83 @@ const TEXT_SWAP_STYLES = `.swap {
 }
 `
 
+/**
+ * The site's own copy. Routes are defined in code and look their page up by
+ * slug, so a route with no document here 404s — these are not optional sample
+ * content, they are what makes the site render at all.
+ */
+const PAGES = [
+  {
+    slug: 'home',
+    title: 'Home',
+    seo: {
+      title: 'Apto — animated components for the web',
+      description:
+        'A vault of copy-paste animated components built with GSAP. React first, with a Webflow port for every resource.',
+    },
+    layout: [
+      {
+        blockType: 'hero' as const,
+        heading: 'Your go-to gallery for the work that gets noticed.',
+        paragraph:
+          'Production-grade GSAP. React and HTML/CSS/JS for each. A new free component joins the pack every week. No attribution, no expiration. We email it the moment you hit subscribe.',
+        buttons: [
+          { label: 'Browse {count} component{s}', href: '/demo', variant: 'primary' as const },
+          { label: 'Join the Free Tier', href: '/join', variant: 'secondary' as const },
+        ],
+        showcase: true,
+      },
+    ],
+  },
+  {
+    slug: 'join',
+    title: 'Join',
+    seo: { title: 'Join' },
+    layout: [
+      {
+        blockType: 'message' as const,
+        heading: 'Join apto',
+        body: 'Membership opens once billing is wired up. Until then the free resources are open to everyone.',
+        button: { label: 'Browse the collection', href: '/demo' },
+      },
+    ],
+  },
+  {
+    slug: 'plans',
+    title: 'Plan',
+    seo: { title: 'Plan' },
+    layout: [
+      {
+        blockType: 'message' as const,
+        heading: 'Plan',
+        body: 'Pricing is not decided yet. Free resources are available today; Pro resources unlock when subscriptions launch.',
+        button: { label: 'Browse the collection', href: '/demo' },
+      },
+    ],
+  },
+  {
+    slug: 'login',
+    title: 'Log in',
+    seo: { title: 'Log in' },
+    layout: [
+      {
+        blockType: 'message' as const,
+        heading: 'Log in',
+        body: 'Member accounts are not open yet. The free resources in the collection need no account.',
+        button: { label: 'Browse the collection', href: '/demo' },
+      },
+    ],
+  },
+]
+
+const NAVIGATION = {
+  links: [
+    { label: 'Collection', href: '/demo', showResourceCount: true },
+    { label: 'Plan', href: '/plans', showResourceCount: false },
+  ],
+  cta: { label: 'Join', href: '/join' },
+}
+
 const RESOURCES = [
   {
     slug: 'magnetic-button',
@@ -399,6 +476,33 @@ const run = async () => {
     })
 
     payload.logger.info(`created resource: ${resource.slug}`)
+  }
+
+  for (const page of PAGES) {
+    const found = await payload.find({
+      collection: 'pages',
+      where: { slug: { equals: page.slug } },
+      limit: 1,
+    })
+
+    if (found.docs[0]) {
+      payload.logger.info(`page exists, skipping: ${page.slug}`)
+      continue
+    }
+
+    await payload.create({ collection: 'pages', data: page })
+    payload.logger.info(`created page: ${page.slug}`)
+  }
+
+  // Globals always exist; this fills the empty one on a fresh database and
+  // leaves an edited one alone.
+  const navigation = await payload.findGlobal({ slug: 'navigation' })
+
+  if ((navigation.links ?? []).length === 0) {
+    await payload.updateGlobal({ slug: 'navigation', data: NAVIGATION })
+    payload.logger.info('filled the header navigation')
+  } else {
+    payload.logger.info('header navigation already set, skipping')
   }
 
   payload.logger.info('seed complete')

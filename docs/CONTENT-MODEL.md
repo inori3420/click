@@ -8,8 +8,13 @@
 | `categories` | Top-level vault navigation                               | Yes             |
 | `tags`       | Facets shown under a resource (GSAP, Hover, Magnetic…)   | Yes             |
 | `media`      | Uploads: thumbnails, preview loops                       | Yes             |
+| `pages`      | The copy on the site's own pages                         | Yes             |
 | `members`    | Public subscribers                                       | Own record only |
 | `users`      | Staff                                                    | Staff only      |
+
+| Global       | Purpose                             | Public read |
+| ------------ | ----------------------------------- | ----------- |
+| `navigation` | Header links and the call to action | Yes         |
 
 Nothing is named "button". Buttons are a row in `categories`; adding Text
 Animations later is content work, not a migration.
@@ -60,6 +65,57 @@ published.
 
 Create a row in `categories` with a `title`, `slug` and `order`. Nothing in the
 code needs to change.
+
+## A page
+
+```
+title, slug
+seo{ title?, description? }
+layout[]   an ordered stack of blocks
+```
+
+Routes live in code and look their copy up by `slug` — `src/app/(site)/page.tsx`
+asks for `home`, `/join` asks for `join`. **A document here does not create a
+URL.** Creating a page called `pricing` in the admin puts nothing at `/pricing`
+until a route exists to render it.
+
+The reverse also holds, and matters more: a route whose document is missing
+**404s**. That is deliberate. A blank page looks like a CSS bug and gets
+debugged for an hour; a 404 says what is wrong immediately. `npm run seed`
+creates every page the routes ask for, so a fresh database is never in that
+state.
+
+### Blocks
+
+`layout` is a stack of blocks rather than a fixed set of fields, so adding a
+section to the landing page does not change this collection and does not touch
+any page that lacks the new section.
+
+| Block     | Fields                                                          |
+| --------- | --------------------------------------------------------------- |
+| `hero`    | heading, paragraph, buttons[]{ label, href, variant }, showcase |
+| `message` | heading, body, button{ label, href }                            |
+
+The hero's `showcase` toggles the marquee rows. Their contents are not editable
+because they are not content — they are the live resource catalogue.
+
+Two tokens are available in a hero button label:
+
+- `{count}` — the number of published resources
+- `{s}` — a plural "s", dropped when that number is 1
+
+So `Browse {count} component{s}` stays correct as the vault grows, which a
+typed-in number does not.
+
+### Adding a section
+
+1. Define the block in `src/blocks/`.
+2. List it in `Pages.layout.blocks`.
+3. Build the component and map it in `src/components/landing/PageBlocks`.
+4. `npm run generate:types`.
+
+Step 3 is not optional and cannot be forgotten: the renderer's switch is
+exhaustive, so a block with no component fails `npm run typecheck`.
 
 ## Tier and gating
 
