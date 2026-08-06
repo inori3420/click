@@ -48,10 +48,18 @@ $type-scale: (
   ),
 );
 
+// The radius scale from the design system, verbatim. Note that the names shift
+// against the ad-hoc map this replaced — what used to be `sm` is now `md`.
 $radius: (
-  'sm': 4px,
-  'md': 8px,
-  'lg': 16px,
+  'none': 0,
+  'sm': 2px,
+  'md': 4px,
+  'lg': 8px,
+  'xl': 12px,
+  '2xl': 16px,
+  '3xl': 24px,
+  '4xl': 32px,
+  '5xl': 48px,
   'full': 999px,
 );
 
@@ -70,7 +78,13 @@ $ease: (
   @return map.get($breakpoints, $key);
 }
 
+// Guarded like breakpoint(). Without this a typo returns null, Sass emits
+// `border-radius: ;`, the browser drops the declaration, and the element
+// silently renders square — which is exactly how the hero cards shipped flat.
 @function radius($key) {
+  @if not map.has-key($radius, $key) {
+    @error 'Unknown radius `#{$key}`.';
+  }
   @return map.get($radius, $key);
 }
 

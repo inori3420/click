@@ -43,16 +43,18 @@ The public site is at [localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | ESLint |
-| `npm run generate:types` | Regenerate `src/payload-types.ts` after a schema change |
+| Command                      | Purpose                                                               |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `npm run dev`                | Development server                                                    |
+| `npm run build`              | Production build                                                      |
+| `npm run typecheck`          | `tsc --noEmit`                                                        |
+| `npm run lint`               | ESLint                                                                |
+| `npm run format`             | Prettier, write                                                       |
+| `npm run format:check`       | Prettier, verify                                                      |
+| `npm run generate:types`     | Regenerate `src/payload-types.ts` after a schema change               |
 | `npm run generate:importmap` | Regenerate the admin import map after adding a custom admin component |
-| `npm run db:migrate:create` | Scaffold a migration |
-| `npm run db:migrate` | Run pending migrations |
+| `npm run db:migrate:create`  | Scaffold a migration                                                  |
+| `npm run db:migrate`         | Run pending migrations                                                |
 
 ## Deploying
 

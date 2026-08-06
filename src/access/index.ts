@@ -17,7 +17,8 @@ export const anyone: Access = () => true
 
 export const isAdmin: Access = ({ req: { user } }) => isUser(user) && user.role === 'admin'
 
-export const isAdminField: FieldAccess = ({ req: { user } }) => isUser(user) && user.role === 'admin'
+export const isAdminField: FieldAccess = ({ req: { user } }) =>
+  isUser(user) && user.role === 'admin'
 
 /** Staff of any role — admins and editors both curate the vault. */
 export const isStaff: Access = ({ req: { user } }) => isUser(user)
@@ -28,8 +29,7 @@ export const isStaffField: FieldAccess = ({ req: { user } }) => isUser(user)
  * `access.admin` gates who may open /admin at all. It must return a plain
  * boolean — unlike the document-level checks, a `Where` query means nothing here.
  */
-export const canAccessAdmin = ({ req: { user } }: { req: PayloadRequest }): boolean =>
-  isUser(user)
+export const canAccessAdmin = ({ req: { user } }: { req: PayloadRequest }): boolean => isUser(user)
 
 /**
  * Public reads only see published resources; staff see drafts too so they can

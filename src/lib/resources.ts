@@ -52,10 +52,7 @@ export const listResources = async ({
       ...(categorySlug ? { 'category.slug': { equals: categorySlug } } : {}),
       ...(search
         ? {
-            or: [
-              { title: { like: search } },
-              { excerpt: { like: search } },
-            ],
+            or: [{ title: { like: search } }, { excerpt: { like: search } }],
           }
         : {}),
     },

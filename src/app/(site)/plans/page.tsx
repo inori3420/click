@@ -1,14 +1,9 @@
-import type { Metadata } from 'next'
+import { pageMetadata, renderPage } from '@/lib/renderPage'
 
-import { ComingSoon } from '@/components/site/ComingSoon'
+export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = { title: 'Plan' }
+export const generateMetadata = () => pageMetadata('plans')
 
 export default function PlansPage() {
-  return (
-    <ComingSoon
-      title="Plan"
-      body="Pricing is not decided yet. Free resources are available today; Pro resources unlock when subscriptions launch."
-    />
-  )
+  return renderPage('plans')
 }

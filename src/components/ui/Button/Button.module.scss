@@ -1,0 +1,53 @@
+@use 'abstracts' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: radius('md');
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+
+  @include roll-trigger;
+  @include focus-ring(3px);
+}
+
+// --- Sizes ---------------------------------------------------------------
+
+// Both sizes drop to a 14px label on mobile and take back their desktop
+// padding at md. The height does not move — it is the touch target, and 40px
+// is already the floor.
+.sm {
+  height: 2.375rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+
+  @include from('md') {
+    padding-inline: 1.125rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.md {
+  height: 2.5rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+
+  @include from('md') {
+    padding-inline: 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+// --- Variants ------------------------------------------------------------
+
+.primary {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.secondary {
+  background-color: var(--color-inverse-surface);
+  color: var(--color-inverse-text);
+}

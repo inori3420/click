@@ -1,5 +1,8 @@
 # Conventions
 
+This file is the rules. `docs/COMPONENTS.md` is the inventory — what already
+exists, what each component's API is, and which traps each one hides.
+
 ## Components
 
 **One folder per component**, holding the component, its stylesheet, and a
@@ -57,6 +60,14 @@ Rules:
   `_root.scss` exist so the semantic layer has something to point at. A
   component that reaches past the semantic names is the one that will have to
   be rewritten when dark mode lands.
+- **Two layout tokens are shared across components and must not be re-typed as
+  literals.** `--page-gutter` (1rem → 2.5rem at `md`) is the page margin the
+  header and the hero both hang off — the design puts the wordmark and the
+  headline on the same line, and two private copies of that number drift apart
+  the first time one is tuned. `--header-height` (4.75rem → 5.5rem at `md`) is
+  read by the Hero to keep its 7.5rem measured from the top of the _page_ rather
+  than from the bottom of the bar. Both are responsive, so a component that
+  hardcodes either is wrong at one of the two sizes.
 - **Never nest more than two levels.** Modules already scope class names, so
   nesting buys nothing but specificity problems.
 - **No global class names outside `styles/globals.scss`,** and anything added
@@ -119,11 +130,29 @@ Rules:
 - SCSS class names: `camelCase`, so `styles.resourceCard` reads naturally
 - Payload collection slugs: plural and lowercase (`resources`, `members`)
 
+## Formatting
+
+Prettier owns it. Do not argue with it by hand:
+
+```bash
+npm run format         # write
+npm run format:check   # verify
+```
+
+`.prettierrc.json` was derived from the code that already existed rather than
+taken from defaults — no semicolons, single quotes, 100 columns. Point your
+editor at it, or it will keep flipping quotes on every file you touch and bury
+real changes in noise.
+
+`src/payload-types.ts` and `src/app/(payload)/` are ignored: both are generated,
+and formatting them only means regeneration undoes it.
+
 ## Before you commit
 
 ```bash
 npm run typecheck
 npm run lint
+npm run format:check
 ```
 
 If a collection changed, `npm run generate:types` too — and commit the

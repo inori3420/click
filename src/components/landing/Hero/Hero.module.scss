@@ -1,0 +1,78 @@
+@use 'abstracts' as *;
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 7vw, 5rem);
+  // 7.5rem measured from the top of the page, not from the top of this box.
+  // The sticky header sits in flow above it, so its height comes off the
+  // padding — otherwise the heading lands 7.5rem below the bar rather than
+  // 7.5rem down the page. Tied to the token so it survives a taller header.
+  padding-block-start: calc(7.5rem - var(--header-height));
+  padding-block-end: 2.5rem;
+  overflow: hidden;
+}
+
+.inner {
+  // Aligned to the same page margin the navbar uses, not the content container
+  // — the design hangs the headline off the left edge, level with the wordmark.
+  padding-inline: var(--page-gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+
+  // One measure for the heading and the paragraph. Expressed once here rather
+  // than per element: they were both using `ch`, which resolves against each
+  // element's own font size, so 26ch at 48px and 48ch at 16px silently came out
+  // 745px and 447px.
+  --hero-measure: 34rem;
+}
+
+.title {
+  // H2 from the design system — 48/58, tracking -0.4px. Measured off the mock:
+  // the frame is ~1440 wide, which puts the headline at 48px over a 58px line,
+  // not the 72px Title-1 step.
+  font-size: #{fluid(2rem, 3rem)};
+  line-height: 1.21;
+  letter-spacing: -0.0083em;
+  font-weight: 500;
+  // Two lines at desktop, as drawn. `text-wrap: balance` from the reset then
+  // evens them out within this measure.
+  max-width: var(--hero-measure);
+}
+
+.subtitle {
+  margin-block-start: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  max-width: var(--hero-measure);
+
+  @include from('md') {
+    // Body-2: 16/24.
+    font-size: 1rem;
+  }
+}
+
+.actions {
+  display: flex;
+  // One row on a phone, as drawn. The pair only just fits at the mobile label
+  // size — see the note on .title about what happens when the count grows.
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+
+  @include from('md') {
+    flex-wrap: wrap;
+  }
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  // Shared by both marquee rows so the horizontal and vertical rhythm match.
+  --marquee-gap: 1.5rem;
+}

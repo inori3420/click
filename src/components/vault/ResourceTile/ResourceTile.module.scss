@@ -1,0 +1,55 @@
+@use 'abstracts' as *;
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  // Between the preview and the title block.
+  gap: 12px;
+  flex-shrink: 0;
+  // Sized so roughly three and a bit cards span a desktop viewport, matching
+  // the design's partial cards at both edges.
+  width: clamp(17rem, 27vw, 24rem);
+  padding: 8px;
+  // Off the radius scale — the design system jumps 4px to 8px with nothing at
+  // 6px. Left literal rather than rounded to the nearest token, since the spec
+  // was given in exact pixels.
+  border-radius: 6px;
+  background-color: var(--color-inverse-surface);
+}
+
+.preview {
+  position: relative;
+  aspect-ratio: 10 / 7;
+  border-radius: radius('md');
+  overflow: hidden;
+  // Shows through while a video is still loading, so the card never flashes
+  // the dark frame colour.
+  background-color: var(--color-placeholder);
+
+  // Whatever lands here fills the frame. Targeted as a child rather than by
+  // class because the fallbacks come from other modules, whose class names are
+  // hashed and cannot be named from here.
+  //
+  // Without this the DemoStage fallback keeps its own 16/10 ratio, which is
+  // wider than this 10/7 box, and the leftover height shows as a grey strip
+  // along the bottom of every card.
+  > * {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.video,
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  padding: 6px 8px;
+  color: var(--color-inverse-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}

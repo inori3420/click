@@ -88,7 +88,9 @@ export default async function ResourcePage({ params }: PageProps<'/demo/[slug]'>
                     <div key={attribute.id ?? index} className={styles.attribute}>
                       <dt>
                         <code>{attribute.name}</code>
-                        {attribute.type && <span className={styles.attrType}>{attribute.type}</span>}
+                        {attribute.type && (
+                          <span className={styles.attrType}>{attribute.type}</span>
+                        )}
                         {attribute.defaultValue && (
                           <span className={styles.attrDefault}>= {attribute.defaultValue}</span>
                         )}

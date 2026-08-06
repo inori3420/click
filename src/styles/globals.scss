@@ -1,6 +1,6 @@
-@use "abstracts" as *;
-@use "reset";
-@use "root";
+@use 'abstracts' as *;
+@use 'reset';
+@use 'root';
 
 // The only global stylesheet. Everything else is a *.module.scss colocated
 // with its component — if a rule needs to be global, it belongs here and
@@ -9,10 +9,15 @@
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
+  // The mobile menu swings a 272px panel out past the right edge, and Lenis
+  // only clips while it is stopped — which it is not for the last third of a
+  // second as the panel swings back out. `clip` rather than `hidden`: hidden
+  // would make this a scroll container and break the sticky header.
+  overflow-x: clip;
   // next/font already bakes a metric-matched fallback into these variables —
   // appending another stack here would only add dead entries after it.
   font-family: var(--font-sans);
-  @include type("base");
+  @include type('base');
 }
 
 code,

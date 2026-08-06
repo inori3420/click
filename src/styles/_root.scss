@@ -1,4 +1,4 @@
-@use "abstracts" as *;
+@use 'abstracts' as *;
 
 // Runtime tokens as custom properties; anything static lives in
 // abstracts/_tokens.scss.
@@ -54,6 +54,17 @@
   // Lime is a *fill*, not an ink. As a background it is excellent — lime-500
   // carries stone-950 text at 10:1 — but as text on a light page it collapses
   // to 1.9:1. Hence two tokens: one for filled surfaces, one for lines.
+  // A panel that deliberately runs opposite the page: the secondary button and
+  // the showcase tile frame. Named for the *role* — "the inverse of whatever
+  // the page is" — not for the colour, so dark mode repoints these two lines
+  // and both components follow without being touched.
+  // Text on it reads at 16.7:1.
+  --color-inverse-surface: var(--stone-900);
+  --color-inverse-text: var(--stone-50);
+  // Sits under media while it loads, so a frame never flashes through to the
+  // panel behind it. Light enough to read as "empty", not as a black hole.
+  --color-placeholder: var(--stone-300);
+
   --color-accent: var(--lime-300);
   --color-accent-contrast: var(--stone-950);
   // Focus ring. Lime-400 is 1.4:1 against the page — well under the 3:1 a
@@ -65,20 +76,40 @@
   // Selection fill. Text over it reads at 13.9:1, but the fill itself is only
   // 1.2:1 against the page — a quiet highlight, legible but easy to miss.
   --color-selected: var(--stone-200);
+  // Dims the page behind an overlay. Deliberately light: it sits on top of a
+  // blur, and the two together are already enough to push the page back.
+  --color-scrim: rgb(28 25 23 / 18%);
 
   // --- Layout ---
   --container-max: 90rem;
   --gutter: #{fluid(1.25rem, 2.5rem)};
   --section-gap: #{fluid(4rem, 8rem)};
-  --header-height: 5.5rem;
+  // The page margin the header and the hero both hang off. One token because
+  // they have to agree: the wordmark and the headline sit on the same line in
+  // the design, and two separate copies of the number drift apart the first
+  // time one of them is tuned.
+  --page-gutter: 1rem;
+
+  @include from('md') {
+    --page-gutter: 2.5rem;
+  }
+
+  // The bar is shorter on a phone, where vertical space is the scarce one.
+  // The Hero reads this to keep its 7.5rem from the top of the page, so the
+  // two stay in step without either knowing the other's number.
+  --header-height: 4.75rem;
+
+  @include from('md') {
+    --header-height: 5.5rem;
+  }
 
   // --- Motion ---
   // Durations are read by both CSS and GSAP so a single change retunes the app.
   --duration-fast: 0.2s;
   --duration-base: 0.4s;
   --duration-slow: 0.8s;
-  --ease-out: #{ease("out")};
-  --ease-in-out: #{ease("in-out")};
+  --ease-out: #{ease('out')};
+  --ease-in-out: #{ease('in-out')};
 
   color-scheme: light;
 }

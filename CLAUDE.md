@@ -11,14 +11,14 @@ animations follow — **nothing in the codebase should be button-specific.**
 
 ## Stack
 
-| Concern | Choice | Notes |
-| --- | --- | --- |
-| Framework | Next.js 16, App Router | Turbopack by default. Read `node_modules/next/dist/docs/` before using an API. |
-| Language | TypeScript, strict | |
-| Styling | SCSS Modules | No Tailwind. See `docs/CONVENTIONS.md`. |
-| Animation | GSAP 3.15 | All plugins free. Registered once in `src/lib/gsap.ts`. |
-| Smooth scroll | Lenis | Driven by `gsap.ticker`, not its own RAF loop. |
-| CMS + auth | Payload 3 | Runs in-process at `/admin`. Postgres. |
+| Concern       | Choice                 | Notes                                                                          |
+| ------------- | ---------------------- | ------------------------------------------------------------------------------ |
+| Framework     | Next.js 16, App Router | Turbopack by default. Read `node_modules/next/dist/docs/` before using an API. |
+| Language      | TypeScript, strict     |                                                                                |
+| Styling       | SCSS Modules           | No Tailwind. See `docs/CONVENTIONS.md`.                                        |
+| Animation     | GSAP 3.15              | All plugins free. Registered once in `src/lib/gsap.ts`.                        |
+| Smooth scroll | Lenis                  | Driven by `gsap.ticker`, not its own RAF loop.                                 |
+| CMS + auth    | Payload 3              | Runs in-process at `/admin`. Postgres.                                         |
 
 ## Commands
 
@@ -43,8 +43,12 @@ src/
   access/          Access-control predicates. The ONLY place permission logic lives.
   app/(site)/      Public site. Has its own root layout.
   app/(payload)/   Payload admin + REST/GraphQL. Generated — do not hand-edit.
+  blocks/          Page section schemas. One file per section type.
   collections/     Payload schema.
-  components/      React components, colocated with their *.module.scss.
+  globals/         Payload schema for the one-of-a-kind: the header.
+  components/      One folder per component: the file, its *.module.scss, a barrel.
+                   Grouped by what a component knows — ui, motion, site, landing,
+                   vault, providers. See docs/COMPONENTS.md.
   fields/          Reusable Payload field definitions.
   hooks/           Payload collection hooks AND React hooks (distinguished by filename).
   lib/             Framework glue: gsap.ts, payload.ts.
@@ -75,6 +79,23 @@ generated; stale types compile fine and lie.
 in Server Components — not `fetch('/api/...')`. It runs in-process and still
 applies access control and hooks.
 
+**Page copy lives in the CMS, not in JSX.** `/`, `/join`, `/plans` and `/login`
+render a stack of blocks from the `pages` collection, matched on slug; the header
+reads the `navigation` global. Do not type user-facing copy into a component —
+add a field. Routes are still code: a page document does not create a URL, and a
+route whose document is missing 404s on purpose.
+
+**There is one button.** `src/components/ui/Button` — header, hero, and
+everything after. It picks `<Link>` or `<button>` from whether you passed `href`,
+and it wraps a plain string label in `RollingText` itself. Do not hand-roll a
+styled anchor, and do not pair `roll-trigger` with a bare label: the roll needs
+both the trigger _and_ a duplicated line, and half of it fails silently.
+
+**A parent stylesheet cannot name a child component's classes.** CSS Modules
+hashes them per file. Cross that boundary with a custom property (`--roll`,
+`--marquee-gap`), never a selector — a selector reaching into another module
+compiles to nothing at all, with no error.
+
 **Never call `gsap.registerPlugin` outside `src/lib/gsap.ts`.** Import `gsap`,
 `ScrollTrigger` etc. from that module so registration is guaranteed to have run.
 
@@ -90,5 +111,6 @@ ill.
 
 - `docs/ARCHITECTURE.md` — how the pieces fit, and why
 - `docs/CONTENT-MODEL.md` — the shape of a resource, and how to add one
+- `docs/COMPONENTS.md` — the component catalogue: what exists and how to use it
 - `docs/CONVENTIONS.md` — SCSS, GSAP and component conventions
 - `docs/ROADMAP.md` — what is built, what is next

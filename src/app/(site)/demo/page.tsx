@@ -58,9 +58,7 @@ export default async function VaultPage({ searchParams }: PageProps<'/demo'>) {
             </ul>
           ) : (
             <p className={styles.empty}>
-              {search
-                ? `We couldn't find a match for "${search}".`
-                : 'Nothing here yet.'}
+              {search ? `We couldn't find a match for "${search}".` : 'Nothing here yet.'}
             </p>
           )}
         </main>

@@ -72,6 +72,7 @@ export interface Config {
     categories: Category;
     tags: Tag;
     media: Media;
+    pages: Page;
     members: Member;
     users: User;
     'payload-kv': PayloadKv;
@@ -85,6 +86,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -96,8 +98,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    navigation: Navigation;
+  };
+  globalsSelect: {
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -339,6 +345,86 @@ export interface Media {
   };
 }
 /**
+ * The copy on each page. Slugs are matched by the routes in code.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  /**
+   * Internal label for this page in the admin list.
+   */
+  title: string;
+  /**
+   * Set once from the title. Changing it changes the public URL.
+   */
+  slug: string;
+  seo?: {
+    /**
+     * Shown in the browser tab and search results. The site name is appended automatically. Falls back to the page title.
+     */
+    title?: string | null;
+    /**
+     * The sentence under the link in search results. Around 155 characters.
+     */
+    description?: string | null;
+  };
+  layout: (HeroBlock | MessageBlock)[];
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock".
+ */
+export interface HeroBlock {
+  /**
+   * Two lines at desktop. Balanced automatically — do not add line breaks.
+   */
+  heading: string;
+  /**
+   * Sits under the heading at the same width.
+   */
+  paragraph?: string | null;
+  /**
+   * The first is filled, the second outlined — unless you say otherwise below.
+   */
+  buttons?:
+    | {
+        /**
+         * Two tokens are available: {count} becomes the number of published resources, and {s} becomes a plural "s" unless that number is 1. So "Browse {count} component{s}" reads correctly at any size.
+         */
+        label: string;
+        href: string;
+        variant?: ('primary' | 'secondary') | null;
+        id?: string | null;
+      }[]
+    | null;
+  showcase?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MessageBlock".
+ */
+export interface MessageBlock {
+  heading: string;
+  body: string;
+  /**
+   * Leave the label empty for no button.
+   */
+  button?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'message';
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "members".
  */
@@ -444,6 +530,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'members';
@@ -649,6 +739,63 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        message?: T | MessageBlockSelect<T>;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock_select".
+ */
+export interface HeroBlockSelect<T extends boolean = true> {
+  heading?: T;
+  paragraph?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        variant?: T;
+        id?: T;
+      };
+  showcase?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MessageBlock_select".
+ */
+export interface MessageBlockSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  button?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "members_select".
  */
 export interface MembersSelect<T extends boolean = true> {
@@ -743,6 +890,61 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Links and the call to action in the site header.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  /**
+   * The grouped pill in the middle of the bar.
+   */
+  links?:
+    | {
+        label: string;
+        href: string;
+        /**
+         * The number is read from the catalogue on every request, so it cannot go stale.
+         */
+        showResourceCount?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The filled button on the right. Leave the label empty to hide it.
+   */
+  cta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  links?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        showResourceCount?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
